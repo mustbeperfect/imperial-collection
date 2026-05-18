@@ -3,9 +3,7 @@ system "Imperial Staging"
 	pos -425 60
 	government "Imperium"
 	attributes "Imperial"
-	arrival
-		link 100
-		jump 100
+	arrival 1500
 	departure
 		link 100
 		jump 100
@@ -16,8 +14,8 @@ system "Imperial Staging"
 	habitable 1000
 	belt 10000
 	"invisible fence" 10000
-	"jump range" 1000
-	link "Sol"
+	"jump range" 100
+	link Sol
 	fleet <name> <period#>
 		[to spawn]
 			<condition> <comp> <value>
@@ -47,9 +45,7 @@ system "Imperial Capital"
 	pos -475 35
 	government "Imperium"
 	attributes "Imperial"
-	arrival
-		link 10
-		jump 10
+	arrival 1500
 	departure
 		link 10
 		jump 10
@@ -59,8 +55,9 @@ system "Imperial Capital"
 		multiplier 1
 	habitable 1000
 	belt 10000
+	link "Imperial Staging"
 	"invisible fence" 10000
-	"jump range" 1000
+	"jump range" 100
 	link "Imperial Staging"
 	fleet <name> <period#>
 		[to spawn]
@@ -70,8 +67,23 @@ system "Imperial Capital"
 			(and | or)
 				...
 	"starfield density" 1
-	object capital
+	object "The Capital"
 		sprite planet/thecapital
-			scale 1
-		distance 25
+		distance 1000
 		period 10
+		offset 0
+		object "Capital Alpha"
+           	sprite planet/capitalalpha
+           	distance 250
+           	period 5
+            offset 0
+        object "Capital Beta"
+           	sprite planet/capitalbeta
+           	distance 500
+           	period 5
+            offset 180
+        object "Capital Gamma"
+           	sprite planet/station-imperial
+           	distance 250
+           	period 5
+            offset 135

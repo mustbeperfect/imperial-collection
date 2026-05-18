@@ -1,10 +1,10 @@
-planet "capital"
+planet "The Capital"
 	"display name" "The Capital"
 	attributes "imperial"
 	landscape
 		land/capital1 1
 		land/capital2 1
-	description "The Capital planet of the Imperium. Every part of the planet's geology was custom designed and built with terraforming. It's entirely enveloped by a physical layer. As such, the planet has three surfaces; the planetary surface, the interior of the outer shell, and the exterior of the shell. Enveloping both the planet and the outer shell is are two perpendicular rings."
+	description "The Capital planet of the Imperium. Every part of the planet's geology was custom designed and built with terraforming. It's entirely enveloped by a physical layer. As such, the planet has three surfaces; the planetary surface, the interior of the outer shell, and the exterior of the shell. Enveloping both the planet and the outer shell are two perpendicular rings."
 	spaceport "The spaceport lies inside the inner ring and is impossibly large, stretching far into the distance in every direction. "
 	port "Capital Port"
 		recharges
@@ -15,6 +15,69 @@ planet "capital"
 	"required reputation" 0
 	security 1
 	tribute -100000000
+		threshold 1000
+		fleet "Imperial Fleet" 1
+	"tribute hails"
+		"already paying" "Welcome back, Empire."
+
+
+planet "Capital Alpha"
+	"display name" "Alpha"
+	attributes "imperial"
+	landscape
+		land/alvoradapalace
+	description "A paradise planet."
+	spaceport "Spaceport."
+		recharges
+		services
+	government "Imperium"
+	shipyard "Imperial Shipyard"
+	outfitter "Imperial Outfitter"
+	"required reputation" 0
+	security 1
+	tribute -10000000
+		threshold 1000
+		fleet "Imperial Fleet" 1
+	"tribute hails"
+		"already paying" "Welcome back, Empire."
+
+
+planet "Capital Beta"
+	"display name" "Beta"
+	attributes "imperial"
+	landscape
+		land/uscapital
+	description "A paradise planet."
+	spaceport "Spaceport."
+		recharges
+		services
+	government "Imperium"
+	shipyard "Imperial Shipyard"
+	outfitter "Imperial Outfitter"
+	"required reputation" 0
+	security 1
+	tribute -10000000
+		threshold 1000
+		fleet "Imperial Fleet" 1
+	"tribute hails"
+		"already paying" "Welcome back, Empire."
+
+
+planet "Capital Gamma"
+	"display name" "Gamma"
+	attributes "imperial"
+	landscape
+		land/uscapital
+	description "A paradise planet."
+	spaceport "Spaceport."
+		recharges
+		services
+	government "Imperium"
+	shipyard "Imperial Shipyard"
+	outfitter "Imperial Outfitter"
+	"required reputation" 0
+	security 1
+	tribute -10000000
 		threshold 1000
 		fleet "Imperial Fleet" 1
 	"tribute hails"

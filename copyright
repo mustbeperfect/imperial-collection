@@ -67,11 +67,17 @@ License: CC BY-SA 4.0
 Comment:
     Taken from https://en.wikipedia.org/wiki/Buzludzha_monument
 
-Files: images/alvoradapalace.jpg
+Files: images/alvoradapalace1.jpg
 Copyright: Ministério da Cultura
 License: CC BY 2.0
 Comment:
     Taken from https://en.wikipedia.org/wiki/Pal%C3%A1cio_da_Alvorada
+
+Files: images/alvoradapalace2.jpg
+Copyright: Palácio do Planalto
+License: Attribution
+Comment:
+    Taken from https://en.wikipedia.org/wiki/Mid-century_modern
 
 Files: images/brazilcathedral.jpg
 Copyright: Rodrigo de Almeida Marfan
@@ -108,6 +114,18 @@ Copyright: ESO/M. Kornmesser/N. Risinger (skysurvey.org)
 License: CC BY 4.0
 Comment:
     Taken from https://en.wikipedia.org/wiki/Mars
+
+Files: images/capitalbeta.png
+Copyright: NASA/Ames/JPL-Caltech
+License: public-domain
+Comment:
+    Taken from https://en.wikipedia.org/wiki/Kepler-22b
+
+Files: images/station-imperial.png
+Copyright: 1010todd
+License: GPL-3.0
+Comment:
+    Taken from https://github.com/1010todd/Mega-Freight
 
 License: GPL-3+
  This program is free software: you can redistribute it and/or modify
