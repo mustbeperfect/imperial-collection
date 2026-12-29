@@ -4,10 +4,12 @@ planet "The Capital"
 	landscape
 		land/capital1 1
 		land/capital2 1
-	description "The Capital planet of the Imperium. Every part of the planet's geology was custom designed and built with terraforming. It's entirely enveloped by a physical layer. As such, the planet has three surfaces; the planetary surface, the interior of the outer shell, and the exterior of the shell. Enveloping both the planet and the outer shell are two perpendicular rings."
+	description "This is the Capital planet of the Imperium. Every part of the planet's geology was custom designed and built with terraforming. It's entirely enveloped by a physical layer. As such, the planet has three surfaces; the planetary surface, the interior of the outer shell, and the exterior of the shell. Enveloping both the planet and the outer shell are two perpendicular rings. Both the rings and shell are flooded with nanobots to ensure molecular perfection at all times."
+	description "Although the planet has the capabilities to be entirely self sufficient, no mining, manufacturing, or any industrial operations are allowed. This is to preserve the beauty of the planet and to ensure self-sufficiency for millenia should order in the galaxy collapse. "
 	spaceport "The spaceport lies inside the inner ring and is impossibly large, stretching far into the distance in every direction. "
 	port "Capital Port"
 		recharges
+			all
 		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"
@@ -25,10 +27,12 @@ planet "Capital Alpha"
 	"display name" "Alpha"
 	attributes "imperial"
 	landscape
-		land/alvoradapalace
-	description "A paradise planet."
+		land/alvoradapalace1
+		land/alvoradapalace2
+	description "Alpha is the first of four equidistant bodies orbiting the Capital. "
 	spaceport "Spaceport."
 		recharges
+			all
 		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"
@@ -50,6 +54,7 @@ planet "Capital Beta"
 	description "A paradise planet."
 	spaceport "Spaceport."
 		recharges
+			all
 		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"
@@ -71,6 +76,73 @@ planet "Capital Gamma"
 	description "A paradise planet."
 	spaceport "Spaceport."
 		recharges
+			all
+		services
+	government "Imperium"
+	shipyard "Imperial Shipyard"
+	outfitter "Imperial Outfitter"
+	"required reputation" 0
+	security 1
+	tribute -10000000
+		threshold 1000
+		fleet "Imperial Fleet" 1
+	"tribute hails"
+		"already paying" "Welcome back, Empire."
+
+
+planet "Capital Delta"
+	"display name" "Delta"
+	attributes "imperial"
+	landscape
+		land/uscapital
+	description "A paradise planet."
+	spaceport "Spaceport."
+		recharges
+			all
+		services
+	government "Imperium"
+	shipyard "Imperial Shipyard"
+	outfitter "Imperial Outfitter"
+	"required reputation" 0
+	security 1
+	tribute -10000000
+		threshold 1000
+		fleet "Imperial Fleet" 1
+	"tribute hails"
+		"already paying" "Welcome back, Empire."
+
+
+planet "Capital Ring"
+	"display name" "Ring"
+	attributes "imperial"
+	landscape
+		land/uscapital
+	description "A paradise planet."
+	spaceport "Spaceport."
+		recharges
+			all
+		services
+	government "Imperium"
+	shipyard "Imperial Shipyard"
+	outfitter "Imperial Outfitter"
+	"required reputation" 0
+	security 1
+	tribute -10000000
+		threshold 1000
+		fleet "Imperial Fleet" 1
+	"tribute hails"
+		"already paying" "Welcome back, Empire."
+
+
+planet "Capital Shell"
+	"display name" "Shell"
+	attributes "imperial"
+	landscape
+		land/uscapital
+	description "A paradise planet."
+	spaceport "Spaceport."
+		recharges
+			all
 		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"

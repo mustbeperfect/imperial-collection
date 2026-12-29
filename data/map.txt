@@ -1,3 +1,6 @@
 planet "Hermes"
 	add shipyard "Imperial Shipyard"
 	add outfitter "Imperial Outfitter"
+
+system "Sol"
+	add link "Imperial Staging"

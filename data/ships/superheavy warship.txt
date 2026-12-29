@@ -37,7 +37,7 @@ ship "IC: Lucerne Class"
 			"hit force" 4500
 	outfits
 
-	gun 0 -1485 "ExP314
+	gun 0 -1485
 	gun -96 -1352.5
 	gun 96 -1352.5
 	gun -96 -1352.5
