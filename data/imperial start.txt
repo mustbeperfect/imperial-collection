@@ -1,14 +1,17 @@
 start "imperial"
 	name "Imperial Start"
-	description `You are Empire, trillionare founder of The Imperial Corporation (The Imperium). Live through the events of the Endless Sky universe as once of the most powerful individuals in all fo human space.`
-	thumbnail "land/capital1"
+	description `You are Empire, trillionaire founder of The Imperial Corporation (The Imperium). Live through the events of the Endless Sky universe as one of the most powerful individuals in all of human space.`
+	thumbnail "land/secludedmansion"
 	date 1 1 3010
-	system "Imperial Capital"
-	planet "The Capital"
+	system "Reserve"
+	planet "Eden"
 	conversation "imperial intro"
 	account
 		credits 1000000000
 		score 800
+	ship "IC: AD-019A Iabayi (Imperial Start)" "Imperial Yacht"
+	ship "IC: AP-7 Sentinel (Imperial Start)" "Sentinel Escort I"
+	ship "IC: AP-7 Sentinel (Imperial Start)" "Sentinel Escort II"
 	set "license: Imperial Seal"
 	set "species: human"
 	set "human space start"
@@ -17,7 +20,30 @@ start "imperial"
 
 
 conversation "imperial intro"
-	scene "land/capital1"
-	`Welcome to The Capital of the Imperium. With a billion credits in your account, the Imperial Shipyard awaits.`
+	scene "land/secludedmansion"
+	`You wake up with the feeling of liquid soaked abnormally deep into your skin. You look up and see the blurry outlines of people in white gowns surrounding you. It takes you a few moments to gain composure as a team of doctors assess your vitals and run checks on you with painstaking precision. By the time they’re done, you’re wide awake.`
+	`	“Welcome to the 31st century, Empire.” a man states. You look to your left and see Liam; your Executive Advisor.`
+	`	Once you've exited the cryopod Liam accompanies you to your office. From your perspective it's only been a few minutes since you've last been in here, but the landscape from your window has changed unrecognizably.`
+	`	Once you've situated yourself Liam begins to brief you.`
+	`	"The Imperial Expansion plan is complete. Your advisors, directors, and generals are ready to brief you on The Capital. A lot has changed since you went down sir."`
+	`	It takes you a moment to process this. When you went into cryosleep three centuries ago, your Empire was nothing more than schematics on a computer.`
+	`	“It all went smoothly?" you ask.`
+	`	“A few hiccups, but nothing warranting waking you up, Empire.” A look of satisfaction spreads across his face. He was in charge of the entire operation after all, the largest construction project in the history of humankind.`
+	`	“Your yacht and two of your sentinel escorts are awaiting you at the hangar.”`
+	`	“Extraordinary. Let’s get moving.” you say while gesturing to your guards. They nod and alert the team to prepare for departure.`
+	`	As you get up Liam puts his hand out, gesturing for you to pause. The look of excitement in his face quickly fades away. “There’s one thing we have to brief you on right now.”`
+	`	One of the guards steps forward with an armored briefcase.`
+	`	“The nuclear launch controls,” he states. As per your instructions, we’ve built and deployed 10 cloaked fusillades across human space. Each carries 62 warheads. The controls will be live when we jump back into human space and are connected via hyperdrive lanes.`
+	`	“I know you don’t like this, Liam” you say, “but what we have built is far too great. If all goes well, no one will ever know we have such an arsenal.”`
 	`	Enter your name to begin:`
 	name
+
+
+mission "Imperial Start: Return to The Capital"
+	name "Return to The Capital"
+	description "Travel to <destination> in the <system> system to meet with your advisors, directors, and generals."
+	landing
+	source "Eden"
+	destination "The Capital"
+	to offer
+		has "start: imperial"

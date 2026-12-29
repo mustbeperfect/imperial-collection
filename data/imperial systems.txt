@@ -63,3 +63,25 @@ system "Imperial Capital"
 			distance 400
 			period 5
 			offset 270
+
+system "Reserve"
+	"display name" "Reserve"
+	pos -849 -338
+	government "Imperium"
+	attributes "Imperial"
+	arrival 1500
+	departure 10
+	ramscoop
+		universal 1
+		addend 0
+		multiplier 1
+	habitable 1000
+	belt 10000
+	"invisible fence" 10000
+	"jump range" 100
+	"starfield density" 1
+	object "Eden"
+		sprite planet/capitalbeta
+		distance 1000
+		period 365
+		offset 0

@@ -58,3 +58,15 @@ ship "IC: AD-019A Iabayi"
 	explode "huge explosion" 5
 	"final explode" "final explosion large"
 	description `Imperial yacht.`
+
+
+ship "IC: AD-019A Iabayi" "IC: AD-019A Iabayi (Imperial Start)"
+	outfits
+		"Jump Drive"
+		"Catalytic Ramscoop"
+		"Fusion Reactor"
+		"LP144a Battery Pack"
+		"D67-TM Shield Generator"
+		"Liquid Nitrogen Cooler"
+		"A370 Atomic Thruster"
+		"A375 Atomic Steering"

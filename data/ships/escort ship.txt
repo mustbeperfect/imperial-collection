@@ -60,6 +60,18 @@ ship "IC: AP-7 Sentinel"
 	description "Elite stealth escort."
 
 
+ship "IC: AP-7 Sentinel" "IC: AP-7 Sentinel (Imperial Start)"
+	outfits
+		"Jump Drive"
+		"Catalytic Ramscoop"
+		"Fusion Reactor"
+		"LP144a Battery Pack"
+		"D94-YV Shield Generator"
+		"Liquid Nitrogen Cooler"
+		"A370 Atomic Thruster"
+		"A375 Atomic Steering"
+
+
 ship "IC: AP-22 Fusillade"
 	sprite "ship/mgf syn fusillade"
 	thumbnail "thumbnail/mgf syn fusillade thumb"
