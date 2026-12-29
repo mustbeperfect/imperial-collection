@@ -5,12 +5,11 @@ planet "The Capital"
 		land/capital1 1
 		land/capital2 1
 	description "This is the Capital planet of the Imperium. Every part of the planet's geology was custom designed and built with terraforming. It's entirely enveloped by a physical layer. As such, the planet has three surfaces; the planetary surface, the interior of the outer shell, and the exterior of the shell. Enveloping both the planet and the outer shell are two perpendicular rings. Both the rings and shell are flooded with nanobots to ensure molecular perfection at all times."
-	description "Although the planet has the capabilities to be entirely self sufficient, no mining, manufacturing, or any industrial operations are allowed. This is to preserve the beauty of the planet and to ensure self-sufficiency for millenia should order in the galaxy collapse. "
+	description "Although the planet has the capabilities to be entirely self sufficient, no mining, manufacturing, or any industrial operations are allowed. This is to preserve the beauty of the planet and to ensure self-sufficiency for millennia should order in the galaxy collapse. "
 	spaceport "The spaceport lies inside the inner ring and is impossibly large, stretching far into the distance in every direction. "
 	port "Capital Port"
-		recharges
-			all
-		services
+		recharges all
+		services all
 	government "Imperium"
 	shipyard "Imperial Shipyard"
 	outfitter "Imperial Outfitter"
@@ -20,7 +19,7 @@ planet "The Capital"
 		threshold 1000
 		fleet "Imperial Fleet" 1
 	"tribute hails"
-		"already paying" "Welcome back, Empire."
+		"already paying" "imperial welcome back"
 
 
 planet "Capital Alpha"
@@ -31,9 +30,6 @@ planet "Capital Alpha"
 		land/alvoradapalace2
 	description "Alpha is the first of four equidistant bodies orbiting the Capital. "
 	spaceport "Spaceport."
-		recharges
-			all
-		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"
 	outfitter "Imperial Outfitter"
@@ -43,7 +39,7 @@ planet "Capital Alpha"
 		threshold 1000
 		fleet "Imperial Fleet" 1
 	"tribute hails"
-		"already paying" "Welcome back, Empire."
+		"already paying" "imperial welcome back"
 
 
 planet "Capital Beta"
@@ -53,9 +49,6 @@ planet "Capital Beta"
 		land/uscapital
 	description "A paradise planet."
 	spaceport "Spaceport."
-		recharges
-			all
-		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"
 	outfitter "Imperial Outfitter"
@@ -65,7 +58,7 @@ planet "Capital Beta"
 		threshold 1000
 		fleet "Imperial Fleet" 1
 	"tribute hails"
-		"already paying" "Welcome back, Empire."
+		"already paying" "imperial welcome back"
 
 
 planet "Capital Gamma"
@@ -75,9 +68,6 @@ planet "Capital Gamma"
 		land/uscapital
 	description "A paradise planet."
 	spaceport "Spaceport."
-		recharges
-			all
-		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"
 	outfitter "Imperial Outfitter"
@@ -87,7 +77,7 @@ planet "Capital Gamma"
 		threshold 1000
 		fleet "Imperial Fleet" 1
 	"tribute hails"
-		"already paying" "Welcome back, Empire."
+		"already paying" "imperial welcome back"
 
 
 planet "Capital Delta"
@@ -97,9 +87,6 @@ planet "Capital Delta"
 		land/uscapital
 	description "A paradise planet."
 	spaceport "Spaceport."
-		recharges
-			all
-		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"
 	outfitter "Imperial Outfitter"
@@ -109,7 +96,7 @@ planet "Capital Delta"
 		threshold 1000
 		fleet "Imperial Fleet" 1
 	"tribute hails"
-		"already paying" "Welcome back, Empire."
+		"already paying" "imperial welcome back"
 
 
 planet "Capital Ring"
@@ -119,9 +106,6 @@ planet "Capital Ring"
 		land/uscapital
 	description "A paradise planet."
 	spaceport "Spaceport."
-		recharges
-			all
-		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"
 	outfitter "Imperial Outfitter"
@@ -131,7 +115,7 @@ planet "Capital Ring"
 		threshold 1000
 		fleet "Imperial Fleet" 1
 	"tribute hails"
-		"already paying" "Welcome back, Empire."
+		"already paying" "imperial welcome back"
 
 
 planet "Capital Shell"
@@ -141,9 +125,6 @@ planet "Capital Shell"
 		land/uscapital
 	description "A paradise planet."
 	spaceport "Spaceport."
-		recharges
-			all
-		services
 	government "Imperium"
 	shipyard "Imperial Shipyard"
 	outfitter "Imperial Outfitter"
@@ -153,4 +134,4 @@ planet "Capital Shell"
 		threshold 1000
 		fleet "Imperial Fleet" 1
 	"tribute hails"
-		"already paying" "Welcome back, Empire."
+		"already paying" "imperial welcome back"

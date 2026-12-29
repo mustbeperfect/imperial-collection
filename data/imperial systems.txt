@@ -4,9 +4,7 @@ system "Imperial Staging"
 	government "Imperium"
 	attributes "Imperial"
 	arrival 1500
-	departure
-		link 100
-		jump 100
+	departure 100
 	ramscoop
 		universal 1
 		addend 0
@@ -17,29 +15,7 @@ system "Imperial Staging"
 	"jump range" 100
 	link Sol
 	link "Imperial Capital"
-	fleet <name> <period#>
-		[to spawn]
-			<condition> <comp> <value>
-			(has | not) <condition>
-			never
-			(and | or)
-				...
 	"starfield density" 1
-	object [<name>]
-		sprite <sprite>
-			scale <scale#>
-		distance <distance#>
-		period <period#>
-		offset <offset#>
-		hazard <name> <period#>
-			[to spawn]
-				<condition> <comp> <value>
-				(has | not) <condition>
-				never
-				(and | or)
-					...
-		object [<name>]
-			...
 
 system "Imperial Capital"
 	"display name" "Capital"
@@ -47,9 +23,7 @@ system "Imperial Capital"
 	government "Imperium"
 	attributes "Imperial"
 	arrival 1500
-	departure
-		link 10
-		jump 10
+	departure 10
 	ramscoop
 		universal 1
 		addend 0
@@ -59,40 +33,33 @@ system "Imperial Capital"
 	link "Imperial Staging"
 	"invisible fence" 10000
 	"jump range" 100
-	fleet <name> <period#>
-		[to spawn]
-			<condition> <comp> <value>
-			(has | not) <condition>
-			never
-			(and | or)
-				...
 	"starfield density" 1
 	object "Capital Shell"
-        sprite planet/shell
-        distance 1000
-        period 10
-        offset 0
-        object "The Capital"
-            sprite planet/thecapital
-        object "Capital Ring"
-            sprite planet/ring
-        object "Capital Alpha"
-            sprite planet/capitalalpha
-            distance 400
-            period 5
-            offset 0
-        object "Capital Beta"
-            sprite planet/capitalbeta
-            distance 400
-            period 5
-            offset 180
-        object "Capital Gamma"
-            sprite planet/station-imperial
-            distance 400
-            period 5
-            offset 90
-        object "Capital Delta"
-            sprite planet/station-imperial
-            distance 400
-            period 5
-            offset 270
+		sprite planet/shell
+		distance 1000
+		period 10
+		offset 0
+		object "The Capital"
+			sprite planet/thecapital
+		object "Capital Ring"
+			sprite planet/ring
+		object "Capital Alpha"
+			sprite planet/capitalalpha
+			distance 400
+			period 5
+			offset 0
+		object "Capital Beta"
+			sprite planet/capitalbeta
+			distance 400
+			period 5
+			offset 180
+		object "Capital Gamma"
+			sprite planet/station-imperial
+			distance 400
+			period 5
+			offset 90
+		object "Capital Delta"
+			sprite planet/station-imperial
+			distance 400
+			period 5
+			offset 270
