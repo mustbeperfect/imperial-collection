@@ -57,7 +57,7 @@ ship "IC: AP-7 Sentinel"
 	explode "large explosion" 40
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
-	description "ELite stealth escort."
+	description "Elite stealth escort."
 
 
 ship "IC: AP-22 Fusillade"
