@@ -1,6 +1,6 @@
 start "imperial"
 	name "Imperial Start"
-	description `Begin your journey on The Capital of the Imperium with a billion credits at your disposal.`
+	description `You are Empire, trillionare founder of The Imperial Corporation (The Imperium). Live through the events of the Endless Sky universe as once of the most powerful individuals in all fo human space.`
 	thumbnail "land/capital1"
 	date 1 1 3010
 	system "Imperial Capital"

@@ -135,3 +135,21 @@ planet "Capital Shell"
 		fleet "Imperial Fleet" 1
 	"tribute hails"
 		"already paying" "imperial welcome back"
+
+planet "Eden"
+	"display name" "Eden"
+	attributes "imperial"
+	landscape
+		land/secludedmansion
+	description "Your secret secondary Capital planet accessible only by jumpdrive."
+	spaceport "Spaceport."
+	government "Imperium"
+	shipyard "Imperial Shipyard"
+	outfitter "Imperial Outfitter"
+	"required reputation" 0
+	security 1
+	tribute -10000000
+		threshold 1000
+		fleet "Imperial Fleet" 1
+	"tribute hails"
+		"already paying" "imperial welcome back"
