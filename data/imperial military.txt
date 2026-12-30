@@ -324,3 +324,24 @@ mission "Imperial Military: Insufficient Funds"
 		fail "Imperial Military: Garrison Full"
 		dialog "Imperial Defense Command reports that the Imperial Treasury cannot cover current fleet upkeep. Readiness garrisons have been stood down."
 		fail
+
+mission "Imperial Military: Permanent Superheavy Guard"
+	invisible
+	non-blocking
+	landing
+	to offer
+		has "start: imperial"
+	to complete
+		never
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Capital"
+		ship "IC: Claymore Class (Security)" "ICV Imperator"
+		ship "IC: Lucerne Class (Security)" "ICV Sovereign"
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Staging"
+		ship "IC: Claymore Class (Security)" "ICV Bastion"
+		ship "IC: Lucerne Class (Security)" "ICV Citadel"
