@@ -21,7 +21,7 @@ conversation "imperial bank menu"
 	`	Executive Stipend: Off`
 		to display
 			"imperial stipend" == 0
-	`	Executive Stipend: &[credits@imperial stipend] per jump`
+	`	Executive Stipend: &[credits@imperial stipend] per landing`
 		to display
 			"imperial stipend" > 0
 	choice
@@ -59,7 +59,7 @@ conversation "imperial bank menu"
 	`	Current Setting: Off`
 		to display
 			"imperial stipend" == 0
-	`	Current Setting: &[credits@imperial stipend] per jump`
+	`	Current Setting: &[credits@imperial stipend] per landing`
 		to display
 			"imperial stipend" > 0
 	`	Stipend payouts transfer from the Imperial Treasury only when sufficient funds are available (never overdraws).`
@@ -92,19 +92,19 @@ conversation "imperial bank menu"
 	label "stipend 1m"
 	action
 		"imperial stipend" = 1000000
-	`	Executive stipend set to 1,000,000 credits per jump.`
+	`	Executive stipend set to 1,000,000 credits per landing.`
 		goto "stipend menu"
 
 	label "stipend 10m"
 	action
 		"imperial stipend" = 10000000
-	`	Executive stipend set to 10,000,000 credits per jump.`
+	`	Executive stipend set to 10,000,000 credits per landing.`
 		goto "stipend menu"
 
 	label "stipend 100m"
 	action
 		"imperial stipend" = 100000000
-	`	Executive stipend set to 100,000,000 credits per jump.`
+	`	Executive stipend set to 100,000,000 credits per landing.`
 		goto "stipend menu"
 
 	label "dep 10m"
@@ -167,7 +167,7 @@ mission "Imperial Bank: Stipend 1M"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial stipend" == 1000000
@@ -183,7 +183,7 @@ mission "Imperial Bank: Stipend 10M"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial stipend" == 10000000
@@ -199,7 +199,7 @@ mission "Imperial Bank: Stipend 100M"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial stipend" == 100000000

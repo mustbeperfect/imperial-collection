@@ -39,19 +39,19 @@ conversation "imperial military menu"
 	`	Lucerne Class Lost: &[imperial lost lucerne]`
 		to display
 			"imperial lost lucerne" > 0
-	`	Readiness Level: 0 — Stand Down (0 extra pairs, 0 / jump)`
+	`	Readiness Level: 0 — Stand Down (0 extra pairs, 0 / landing)`
 		to display
 			"imperial readiness" == 0
-	`	Readiness Level: 1 (1 extra pair, 50,000,000 / jump)`
+	`	Readiness Level: 1 (1 extra pair, 50,000,000 / landing)`
 		to display
 			"imperial readiness" == 1
-	`	Readiness Level: 2 (2 extra pairs, 100,000,000 / jump)`
+	`	Readiness Level: 2 (2 extra pairs, 100,000,000 / landing)`
 		to display
 			"imperial readiness" == 2
-	`	Readiness Level: 3 (3 extra pairs, 150,000,000 / jump)`
+	`	Readiness Level: 3 (3 extra pairs, 150,000,000 / landing)`
 		to display
 			"imperial readiness" == 3
-	`	Readiness Level: 4 (4 extra pairs, 200,000,000 / jump)`
+	`	Readiness Level: 4 (4 extra pairs, 200,000,000 / landing)`
 		to display
 			"imperial readiness" == 4
 	choice
@@ -64,20 +64,20 @@ conversation "imperial military menu"
 	`Imperial Fleet Readiness`
 	`	Imperial Treasury: &[credits@imperial treasury]`
 	`	Claymore Class Remaining: &[imperial claymore remaining]  |  Lucerne Class Remaining: &[imperial lucerne remaining]`
-	`	Upkeep is drawn from the Imperial Treasury on each jump. Extra Claymore & Lucerne pairs station permanently in Imperial Capital and Imperial Staging and deploy on your next jump. Destroyed or captured ships reduce your remaining count.`
-	`	Level 0 — Stand Down: 0 extra pairs (0 / jump) [ACTIVE]`
+	`	Upkeep is drawn from the Imperial Treasury on each landing. Extra Claymore & Lucerne pairs station permanently in Imperial Capital and Imperial Staging and deploy the next time you land and depart. Destroyed or captured ships reduce your remaining count.`
+	`	Level 0 — Stand Down: 0 extra pairs (0 / landing) [ACTIVE]`
 		to display
 			"imperial readiness" == 0
-	`	Level 1: 1 extra pair — 1 Capital (50,000,000 / jump) [ACTIVE]`
+	`	Level 1: 1 extra pair — 1 Capital (50,000,000 / landing) [ACTIVE]`
 		to display
 			"imperial readiness" == 1
-	`	Level 2: 2 extra pairs — 1 Capital, 1 Staging (100,000,000 / jump) [ACTIVE]`
+	`	Level 2: 2 extra pairs — 1 Capital, 1 Staging (100,000,000 / landing) [ACTIVE]`
 		to display
 			"imperial readiness" == 2
-	`	Level 3: 3 extra pairs — 2 Capital, 1 Staging (150,000,000 / jump) [ACTIVE]`
+	`	Level 3: 3 extra pairs — 2 Capital, 1 Staging (150,000,000 / landing) [ACTIVE]`
 		to display
 			"imperial readiness" == 3
-	`	Level 4: 4 extra pairs — 2 Capital, 2 Staging (200,000,000 / jump) [ACTIVE]`
+	`	Level 4: 4 extra pairs — 2 Capital, 2 Staging (200,000,000 / landing) [ACTIVE]`
 		to display
 			"imperial readiness" == 4
 	`	Insufficient funds in the Imperial Treasury for Level 1 (requires 50,000,000).`
@@ -101,32 +101,32 @@ conversation "imperial military menu"
 				"imperial claymore remaining" < 4
 				"imperial lucerne remaining" < 4
 	choice
-		`	Level 0 — Stand Down (0 extra pairs, 0 / jump)`
+		`	Level 0 — Stand Down (0 extra pairs, 0 / landing)`
 			to display
 				"imperial readiness" != 0
 			goto "set level 0"
-		`	Level 1 (1 extra pair, 50,000,000 / jump)`
+		`	Level 1 (1 extra pair, 50,000,000 / landing)`
 			to display
 				"imperial readiness" != 1
 				"imperial treasury" >= 50000000
 				"imperial claymore remaining" >= 1
 				"imperial lucerne remaining" >= 1
 			goto "set level 1"
-		`	Level 2 (2 extra pairs, 100,000,000 / jump)`
+		`	Level 2 (2 extra pairs, 100,000,000 / landing)`
 			to display
 				"imperial readiness" != 2
 				"imperial treasury" >= 100000000
 				"imperial claymore remaining" >= 2
 				"imperial lucerne remaining" >= 2
 			goto "set level 2"
-		`	Level 3 (3 extra pairs, 150,000,000 / jump)`
+		`	Level 3 (3 extra pairs, 150,000,000 / landing)`
 			to display
 				"imperial readiness" != 3
 				"imperial treasury" >= 150000000
 				"imperial claymore remaining" >= 3
 				"imperial lucerne remaining" >= 3
 			goto "set level 3"
-		`	Level 4 (4 extra pairs, 200,000,000 / jump)`
+		`	Level 4 (4 extra pairs, 200,000,000 / landing)`
 			to display
 				"imperial readiness" != 4
 				"imperial treasury" >= 200000000
@@ -143,7 +143,7 @@ conversation "imperial military menu"
 		fail "Imperial Military: Extra Pair 2"
 		fail "Imperial Military: Extra Pair 3"
 		fail "Imperial Military: Extra Pair 4"
-	`	All extra readiness pairs ordered to stand down. They will withdraw on your next departure or jump. Permanent station guards remain on duty.`
+	`	All extra readiness pairs ordered to stand down. They will withdraw on your next departure. Permanent station guards remain on duty.`
 		goto "readiness menu"
 
 	label "set level 1"
@@ -152,7 +152,7 @@ conversation "imperial military menu"
 		fail "Imperial Military: Extra Pair 2"
 		fail "Imperial Military: Extra Pair 3"
 		fail "Imperial Military: Extra Pair 4"
-	`	Readiness Level 1 activated (1 extra Claymore + 1 extra Lucerne assigned to Imperial Capital). Changes apply on your next jump.`
+	`	Readiness Level 1 activated (1 extra Claymore + 1 extra Lucerne assigned to Imperial Capital). Changes apply the next time you land and depart.`
 		goto "readiness menu"
 
 	label "set level 2"
@@ -160,20 +160,20 @@ conversation "imperial military menu"
 		"imperial readiness" = 2
 		fail "Imperial Military: Extra Pair 3"
 		fail "Imperial Military: Extra Pair 4"
-	`	Readiness Level 2 activated (1 extra pair in Imperial Capital, 1 in Imperial Staging). Changes apply on your next jump.`
+	`	Readiness Level 2 activated (1 extra pair in Imperial Capital, 1 in Imperial Staging). Changes apply the next time you land and depart.`
 		goto "readiness menu"
 
 	label "set level 3"
 	action
 		"imperial readiness" = 3
 		fail "Imperial Military: Extra Pair 4"
-	`	Readiness Level 3 activated (2 extra pairs in Imperial Capital, 1 in Imperial Staging). Changes apply on your next jump.`
+	`	Readiness Level 3 activated (2 extra pairs in Imperial Capital, 1 in Imperial Staging). Changes apply the next time you land and depart.`
 		goto "readiness menu"
 
 	label "set level 4"
 	action
 		"imperial readiness" = 4
-	`	Readiness Level 4 activated (2 extra pairs in Imperial Capital, 2 in Imperial Staging). Changes apply on your next jump.`
+	`	Readiness Level 4 activated (2 extra pairs in Imperial Capital, 2 in Imperial Staging). Changes apply the next time you land and depart.`
 		goto "readiness menu"
 
 	label close
@@ -184,7 +184,7 @@ mission "Imperial Military: Extra Pair 1"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial readiness" >= 1
@@ -224,7 +224,7 @@ mission "Imperial Military: Extra Pair 2"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial readiness" >= 2
@@ -264,7 +264,7 @@ mission "Imperial Military: Extra Pair 3"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial readiness" >= 3
@@ -304,7 +304,7 @@ mission "Imperial Military: Extra Pair 4"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial readiness" >= 4
@@ -344,7 +344,7 @@ mission "Imperial Military: Upkeep 1"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial readiness" == 1
@@ -359,7 +359,7 @@ mission "Imperial Military: Upkeep 2"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial readiness" == 2
@@ -374,7 +374,7 @@ mission "Imperial Military: Upkeep 3"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial readiness" == 3
@@ -389,7 +389,7 @@ mission "Imperial Military: Upkeep 4"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		"imperial readiness" == 4
@@ -404,7 +404,7 @@ mission "Imperial Military: Insufficient Funds"
 	invisible
 	non-blocking
 	repeat
-	entering
+	landing
 	to offer
 		has "start: imperial"
 		or
