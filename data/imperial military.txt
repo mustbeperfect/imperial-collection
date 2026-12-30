@@ -82,6 +82,7 @@ conversation "imperial military menu"
 	`	Doctrine: Mobile Reserve (+25,000,000 / landing when Readiness >= 1)`
 		to display
 			"imperial doctrine" == 2
+	`	Baseline Upkeep: 10,000,000 / day (permanent guards & reserve)`
 	choice
 		`	Change fleet readiness`
 			goto "readiness menu"
@@ -96,6 +97,7 @@ conversation "imperial military menu"
 	`Imperial Fleet Readiness`
 	`	Imperial Treasury: &[credits@imperial treasury]`
 	`	Claymore Class Remaining: &[imperial claymore remaining]  |  Lucerne Class Remaining: &[imperial lucerne remaining]`
+	`	Baseline Upkeep: 10,000,000 / day (permanent guards & reserve)`
 	`	Upkeep is drawn from the Imperial Treasury on each landing. Extra Claymore & Lucerne pairs station permanently in Imperial Capital and Imperial Staging and deploy the next time you land and depart. Destroyed or captured ships reduce your remaining count.`
 	`	Level 0 — Stand Down: 0 extra pairs (0 / landing) [ACTIVE]`
 		to display
@@ -889,4 +891,29 @@ mission "Imperial Military: Doctrine Fallback"
 		fail "Imperial Military: Extra Pair 3"
 		fail "Imperial Military: Extra Pair 4"
 		dialog "Imperial Defense Command reports that the Imperial Treasury cannot cover Mobile Reserve hazard pay. Doctrine has reverted to Active Patrol."
+		fail
+
+mission "Imperial Military: Baseline Upkeep"
+	invisible
+	non-blocking
+	landing
+	to offer
+		has "start: imperial"
+	to complete
+		never
+	on daily
+		"imperial treasury" -= 10000000
+
+mission "Imperial Military: Treasury Floor"
+	invisible
+	non-blocking
+	repeat
+	landing
+	to offer
+		has "start: imperial"
+		"imperial treasury" < 0
+	to complete
+		never
+	on accept
+		"imperial treasury" = 0
 		fail
