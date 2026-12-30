@@ -29,16 +29,35 @@ mission "Imperial Military: Command Terminal"
 conversation "imperial military menu"
 	scene "land/alvoradapalace1"
 	label menu
+	action
+		"imperial build claymore days" = 60 - ( "days since start" - "imperial build claymore start" )
+		"imperial build lucerne days" = 45 - ( "days since start" - "imperial build lucerne start" )
 	`Imperial Defense Command — The Capital`
 	`	Imperial Treasury: &[credits@imperial treasury]`
-	`	Claymore Class Remaining: &[imperial claymore remaining]`
-	`	Lucerne Class Remaining: &[imperial lucerne remaining]`
+	`	Claymore Class Remaining: &[imperial claymore remaining] / 8`
+	`	Lucerne Class Remaining: &[imperial lucerne remaining] / 8`
 	`	Claymore Class Lost: &[imperial lost claymore]`
 		to display
 			"imperial lost claymore" > 0
 	`	Lucerne Class Lost: &[imperial lost lucerne]`
 		to display
 			"imperial lost lucerne" > 0
+	`	Claymore Under Construction: &[imperial build claymore days] days remaining`
+		to display
+			has "imperial build claymore active"
+			"imperial build claymore days" > 0
+	`	Claymore Replacement: Ready for delivery on next landing.`
+		to display
+			has "imperial build claymore active"
+			"imperial build claymore days" <= 0
+	`	Lucerne Under Construction: &[imperial build lucerne days] days remaining`
+		to display
+			has "imperial build lucerne active"
+			"imperial build lucerne days" > 0
+	`	Lucerne Replacement: Ready for delivery on next landing.`
+		to display
+			has "imperial build lucerne active"
+			"imperial build lucerne days" <= 0
 	`	Readiness Level: 0 — Stand Down (0 extra pairs, 0 / landing)`
 		to display
 			"imperial readiness" == 0
@@ -54,9 +73,22 @@ conversation "imperial military menu"
 	`	Readiness Level: 4 (4 extra pairs, 200,000,000 / landing)`
 		to display
 			"imperial readiness" == 4
+	`	Doctrine: Active Patrol (0 hazard pay)`
+		to display
+			"imperial doctrine" == 0
+	`	Doctrine: Defensive Hold (0 hazard pay)`
+		to display
+			"imperial doctrine" == 1
+	`	Doctrine: Mobile Reserve (+25,000,000 / landing when Readiness >= 1)`
+		to display
+			"imperial doctrine" == 2
 	choice
 		`	Change fleet readiness`
 			goto "readiness menu"
+		`	Rules of engagement / doctrine`
+			goto "doctrine menu"
+		`	Commission replacement warship`
+			goto "commission menu"
 		`	Close terminal.`
 			goto close
 
@@ -176,6 +208,154 @@ conversation "imperial military menu"
 	`	Readiness Level 4 activated (2 extra pairs in Imperial Capital, 2 in Imperial Staging). Changes apply the next time you land and depart.`
 		goto "readiness menu"
 
+	label "commission menu"
+	action
+		"imperial build claymore days" = 60 - ( "days since start" - "imperial build claymore start" )
+		"imperial build lucerne days" = 45 - ( "days since start" - "imperial build lucerne start" )
+	`Imperial Drydock — Commission Replacement Warship`
+	`	Imperial Treasury: &[credits@imperial treasury]`
+	`	Claymore Class Remaining: &[imperial claymore remaining] / 8`
+	`	Lucerne Class Remaining: &[imperial lucerne remaining] / 8`
+	`	Replacement hulls are funded from the Imperial Treasury and delivered to the reserve once construction completes (one active build slot per class).`
+	`	Claymore Class replacement already under construction (&[imperial build claymore days] days remaining).`
+		to display
+			has "imperial build claymore active"
+			"imperial build claymore days" > 0
+	`	Claymore Class replacement complete — will enter reserve on next landing.`
+		to display
+			has "imperial build claymore active"
+			"imperial build claymore days" <= 0
+	`	Lucerne Class replacement already under construction (&[imperial build lucerne days] days remaining).`
+		to display
+			has "imperial build lucerne active"
+			"imperial build lucerne days" > 0
+	`	Lucerne Class replacement complete — will enter reserve on next landing.`
+		to display
+			has "imperial build lucerne active"
+			"imperial build lucerne days" <= 0
+	`	Claymore Class reserve is already at full capacity (8 / 8).`
+		to display
+			"imperial claymore remaining" >= 8
+	`	Lucerne Class reserve is already at full capacity (8 / 8).`
+		to display
+			"imperial lucerne remaining" >= 8
+	`	Insufficient treasury funds for a Claymore Class replacement (requires 1,300,000,000).`
+		to display
+			"imperial claymore remaining" < 8
+			not "imperial build claymore active"
+			"imperial treasury" < 1300000000
+	`	Insufficient treasury funds for a Lucerne Class replacement (requires 800,000,000).`
+		to display
+			"imperial lucerne remaining" < 8
+			not "imperial build lucerne active"
+			"imperial treasury" < 800000000
+	choice
+		`	Commission Claymore Class (1,300,000,000 — 60 days)`
+			to display
+				"imperial claymore remaining" < 8
+				not "imperial build claymore active"
+				"imperial treasury" >= 1300000000
+			goto "commission claymore"
+		`	Commission Lucerne Class (800,000,000 — 45 days)`
+			to display
+				"imperial lucerne remaining" < 8
+				not "imperial build lucerne active"
+				"imperial treasury" >= 800000000
+			goto "commission lucerne"
+		`	Back to command menu.`
+			goto menu
+
+	label "commission claymore"
+	action
+		"imperial treasury" -= 1300000000
+		"imperial build claymore start" = "days since start"
+		"imperial build claymore days" = 60
+		set "imperial build claymore active"
+		log `Commissioned a replacement Claymore Class superheavy warship from the Imperial Drydock (60-day build schedule).`
+	`	Replacement Claymore Class ordered (1,300,000,000 credits drawn from the Imperial Treasury). Construction will complete in 60 days.`
+		goto "commission menu"
+
+	label "commission lucerne"
+	action
+		"imperial treasury" -= 800000000
+		"imperial build lucerne start" = "days since start"
+		"imperial build lucerne days" = 45
+		set "imperial build lucerne active"
+		log `Commissioned a replacement Lucerne Class superheavy warship from the Imperial Drydock (45-day build schedule).`
+	`	Replacement Lucerne Class ordered (800,000,000 credits drawn from the Imperial Treasury). Construction will complete in 45 days.`
+		goto "commission menu"
+
+	label "doctrine menu"
+	`Imperial Fleet Doctrine & Rules of Engagement`
+	`	Imperial Treasury: &[credits@imperial treasury]`
+	`	Changes redeploy your extra readiness pairs on your next landing and departure. Permanent station guards always remain on station.`
+	`	Active Patrol — Extra pairs aggressively sweep Imperial Capital & Staging (0 hazard pay) [ACTIVE]`
+		to display
+			"imperial doctrine" == 0
+	`	Defensive Hold — Extra pairs hold close to stations and planets (0 hazard pay) [ACTIVE]`
+		to display
+			"imperial doctrine" == 1
+	`	Mobile Reserve — Pair 1 (ICV Dominion & ICV Mandate) escorts your flagship anywhere (+25,000,000 / landing when Readiness >= 1) [ACTIVE]`
+		to display
+			"imperial doctrine" == 2
+	`	Note: Mobile Reserve requires Readiness Level 1+ to assign Pair 1 as your escort wing.`
+		to display
+			"imperial doctrine" == 2
+			"imperial readiness" == 0
+	`	Insufficient funds in the Imperial Treasury for Mobile Reserve hazard pay (requires 25,000,000).`
+		to display
+			"imperial doctrine" != 2
+			"imperial treasury" < 25000000
+	choice
+		`	Active Patrol (0 hazard pay)`
+			to display
+				"imperial doctrine" != 0
+			goto "set doctrine patrol"
+		`	Defensive Hold (0 hazard pay)`
+			to display
+				"imperial doctrine" != 1
+			goto "set doctrine defensive"
+		`	Mobile Reserve (+25,000,000 / landing)`
+			to display
+				"imperial doctrine" != 2
+				"imperial treasury" >= 25000000
+			goto "set doctrine mobile"
+		`	Back to command menu.`
+			goto menu
+
+	label "set doctrine patrol"
+	action
+		"imperial doctrine" = 0
+		fail "Imperial Military: Extra Pair 1"
+		fail "Imperial Military: Extra Pair 2"
+		fail "Imperial Military: Extra Pair 3"
+		fail "Imperial Military: Extra Pair 4"
+		log `Updated Imperial fleet doctrine to Active Patrol.`
+	`	Doctrine set to Active Patrol. Extra readiness pairs will sweep Imperial Capital and Imperial Staging aggressively.`
+		goto "doctrine menu"
+
+	label "set doctrine defensive"
+	action
+		"imperial doctrine" = 1
+		fail "Imperial Military: Extra Pair 1"
+		fail "Imperial Military: Extra Pair 2"
+		fail "Imperial Military: Extra Pair 3"
+		fail "Imperial Military: Extra Pair 4"
+		log `Updated Imperial fleet doctrine to Defensive Hold.`
+	`	Doctrine set to Defensive Hold. Extra readiness pairs will hold station near Imperial planets.`
+		goto "doctrine menu"
+
+	label "set doctrine mobile"
+	action
+		"imperial doctrine" = 2
+		fail "Imperial Military: Extra Pair 1"
+		fail "Imperial Military: Extra Pair 2"
+		fail "Imperial Military: Extra Pair 3"
+		fail "Imperial Military: Extra Pair 4"
+		log `Updated Imperial fleet doctrine to Mobile Reserve (Pair 1 assigned to escort Empire's flagship).`
+	`	Doctrine set to Mobile Reserve. Pair 1 (ICV Dominion & ICV Mandate) will escort your flagship whenever Readiness is Level 1 or higher (+25,000,000 / landing hazard pay).`
+		goto "doctrine menu"
+
 	label close
 	`	Imperial Defense Command session closed.`
 		decline
@@ -199,8 +379,11 @@ mission "Imperial Military: Extra Pair 1"
 		system "Imperial Capital"
 		to spawn
 			"imperial claymore remaining" >= 1
+			"imperial doctrine" == 0
 		to despawn
-			"imperial readiness" < 1
+			or
+				"imperial readiness" < 1
+				"imperial doctrine" != 0
 		on kill
 			"imperial claymore remaining" -= 1
 			"imperial lost claymore" += 1
@@ -212,12 +395,77 @@ mission "Imperial Military: Extra Pair 1"
 		system "Imperial Capital"
 		to spawn
 			"imperial lucerne remaining" >= 1
+			"imperial doctrine" == 0
 		to despawn
-			"imperial readiness" < 1
+			or
+				"imperial readiness" < 1
+				"imperial doctrine" != 0
 		on kill
 			"imperial lucerne remaining" -= 1
 			"imperial lost lucerne" += 1
 			log `A Lucerne Class superheavy warship (ICV Mandate) was lost defending Imperial Capital.`
+		ship "IC: Lucerne Class (Security)" "ICV Mandate"
+	npc
+		government "Imperium"
+		personality heroic staying waiting
+		system "Imperial Capital"
+		to spawn
+			"imperial claymore remaining" >= 1
+			"imperial doctrine" == 1
+		to despawn
+			or
+				"imperial readiness" < 1
+				"imperial doctrine" != 1
+		on kill
+			"imperial claymore remaining" -= 1
+			"imperial lost claymore" += 1
+			log `A Claymore Class superheavy warship (ICV Dominion) was lost defending Imperial Capital.`
+		ship "IC: Claymore Class (Security)" "ICV Dominion"
+	npc
+		government "Imperium"
+		personality heroic staying waiting
+		system "Imperial Capital"
+		to spawn
+			"imperial lucerne remaining" >= 1
+			"imperial doctrine" == 1
+		to despawn
+			or
+				"imperial readiness" < 1
+				"imperial doctrine" != 1
+		on kill
+			"imperial lucerne remaining" -= 1
+			"imperial lost lucerne" += 1
+			log `A Lucerne Class superheavy warship (ICV Mandate) was lost defending Imperial Capital.`
+		ship "IC: Lucerne Class (Security)" "ICV Mandate"
+	npc
+		government "Imperium"
+		personality heroic vindictive escort
+		to spawn
+			"imperial claymore remaining" >= 1
+			"imperial doctrine" == 2
+		to despawn
+			or
+				"imperial readiness" < 1
+				"imperial doctrine" != 2
+		on kill
+			"imperial claymore remaining" -= 1
+			"imperial lost claymore" += 1
+			log `A Claymore Class superheavy warship (ICV Dominion) was lost serving in the Mobile Reserve.`
+		ship "IC: Claymore Class (Security)" "ICV Dominion"
+	npc
+		government "Imperium"
+		personality heroic vindictive escort
+		to spawn
+			"imperial lucerne remaining" >= 1
+			"imperial doctrine" == 2
+		to despawn
+			or
+				"imperial readiness" < 1
+				"imperial doctrine" != 2
+		on kill
+			"imperial lucerne remaining" -= 1
+			"imperial lost lucerne" += 1
+			log `A Lucerne Class superheavy warship (ICV Mandate) was lost serving in the Mobile Reserve.`
 		ship "IC: Lucerne Class (Security)" "ICV Mandate"
 
 mission "Imperial Military: Extra Pair 2"
@@ -239,8 +487,11 @@ mission "Imperial Military: Extra Pair 2"
 		system "Imperial Staging"
 		to spawn
 			"imperial claymore remaining" >= 2
+			"imperial doctrine" != 1
 		to despawn
-			"imperial readiness" < 2
+			or
+				"imperial readiness" < 2
+				"imperial doctrine" == 1
 		on kill
 			"imperial claymore remaining" -= 1
 			"imperial lost claymore" += 1
@@ -252,8 +503,43 @@ mission "Imperial Military: Extra Pair 2"
 		system "Imperial Staging"
 		to spawn
 			"imperial lucerne remaining" >= 2
+			"imperial doctrine" != 1
 		to despawn
-			"imperial readiness" < 2
+			or
+				"imperial readiness" < 2
+				"imperial doctrine" == 1
+		on kill
+			"imperial lucerne remaining" -= 1
+			"imperial lost lucerne" += 1
+			log `A Lucerne Class superheavy warship (ICV Vanguard) was lost defending Imperial Staging.`
+		ship "IC: Lucerne Class (Security)" "ICV Vanguard"
+	npc
+		government "Imperium"
+		personality heroic staying waiting
+		system "Imperial Staging"
+		to spawn
+			"imperial claymore remaining" >= 2
+			"imperial doctrine" == 1
+		to despawn
+			or
+				"imperial readiness" < 2
+				"imperial doctrine" != 1
+		on kill
+			"imperial claymore remaining" -= 1
+			"imperial lost claymore" += 1
+			log `A Claymore Class superheavy warship (ICV Warden) was lost defending Imperial Staging.`
+		ship "IC: Claymore Class (Security)" "ICV Warden"
+	npc
+		government "Imperium"
+		personality heroic staying waiting
+		system "Imperial Staging"
+		to spawn
+			"imperial lucerne remaining" >= 2
+			"imperial doctrine" == 1
+		to despawn
+			or
+				"imperial readiness" < 2
+				"imperial doctrine" != 1
 		on kill
 			"imperial lucerne remaining" -= 1
 			"imperial lost lucerne" += 1
@@ -279,8 +565,11 @@ mission "Imperial Military: Extra Pair 3"
 		system "Imperial Capital"
 		to spawn
 			"imperial claymore remaining" >= 3
+			"imperial doctrine" != 1
 		to despawn
-			"imperial readiness" < 3
+			or
+				"imperial readiness" < 3
+				"imperial doctrine" == 1
 		on kill
 			"imperial claymore remaining" -= 1
 			"imperial lost claymore" += 1
@@ -292,8 +581,43 @@ mission "Imperial Military: Extra Pair 3"
 		system "Imperial Capital"
 		to spawn
 			"imperial lucerne remaining" >= 3
+			"imperial doctrine" != 1
 		to despawn
-			"imperial readiness" < 3
+			or
+				"imperial readiness" < 3
+				"imperial doctrine" == 1
+		on kill
+			"imperial lucerne remaining" -= 1
+			"imperial lost lucerne" += 1
+			log `A Lucerne Class superheavy warship (ICV Regent) was lost defending Imperial Capital.`
+		ship "IC: Lucerne Class (Security)" "ICV Regent"
+	npc
+		government "Imperium"
+		personality heroic staying waiting
+		system "Imperial Capital"
+		to spawn
+			"imperial claymore remaining" >= 3
+			"imperial doctrine" == 1
+		to despawn
+			or
+				"imperial readiness" < 3
+				"imperial doctrine" != 1
+		on kill
+			"imperial claymore remaining" -= 1
+			"imperial lost claymore" += 1
+			log `A Claymore Class superheavy warship (ICV Praetor) was lost defending Imperial Capital.`
+		ship "IC: Claymore Class (Security)" "ICV Praetor"
+	npc
+		government "Imperium"
+		personality heroic staying waiting
+		system "Imperial Capital"
+		to spawn
+			"imperial lucerne remaining" >= 3
+			"imperial doctrine" == 1
+		to despawn
+			or
+				"imperial readiness" < 3
+				"imperial doctrine" != 1
 		on kill
 			"imperial lucerne remaining" -= 1
 			"imperial lost lucerne" += 1
@@ -319,8 +643,11 @@ mission "Imperial Military: Extra Pair 4"
 		system "Imperial Staging"
 		to spawn
 			"imperial claymore remaining" >= 4
+			"imperial doctrine" != 1
 		to despawn
-			"imperial readiness" < 4
+			or
+				"imperial readiness" < 4
+				"imperial doctrine" == 1
 		on kill
 			"imperial claymore remaining" -= 1
 			"imperial lost claymore" += 1
@@ -332,8 +659,43 @@ mission "Imperial Military: Extra Pair 4"
 		system "Imperial Staging"
 		to spawn
 			"imperial lucerne remaining" >= 4
+			"imperial doctrine" != 1
 		to despawn
-			"imperial readiness" < 4
+			or
+				"imperial readiness" < 4
+				"imperial doctrine" == 1
+		on kill
+			"imperial lucerne remaining" -= 1
+			"imperial lost lucerne" += 1
+			log `A Lucerne Class superheavy warship (ICV Paladin) was lost defending Imperial Staging.`
+		ship "IC: Lucerne Class (Security)" "ICV Paladin"
+	npc
+		government "Imperium"
+		personality heroic staying waiting
+		system "Imperial Staging"
+		to spawn
+			"imperial claymore remaining" >= 4
+			"imperial doctrine" == 1
+		to despawn
+			or
+				"imperial readiness" < 4
+				"imperial doctrine" != 1
+		on kill
+			"imperial claymore remaining" -= 1
+			"imperial lost claymore" += 1
+			log `A Claymore Class superheavy warship (ICV Edict) was lost defending Imperial Staging.`
+		ship "IC: Claymore Class (Security)" "ICV Edict"
+	npc
+		government "Imperium"
+		personality heroic staying waiting
+		system "Imperial Staging"
+		to spawn
+			"imperial lucerne remaining" >= 4
+			"imperial doctrine" == 1
+		to despawn
+			or
+				"imperial readiness" < 4
+				"imperial doctrine" != 1
 		on kill
 			"imperial lucerne remaining" -= 1
 			"imperial lost lucerne" += 1
@@ -451,3 +813,80 @@ mission "Imperial Military: Permanent Superheavy Guard"
 		system "Imperial Staging"
 		ship "IC: Claymore Class (Security)" "ICV Bastion"
 		ship "IC: Lucerne Class (Security)" "ICV Citadel"
+
+mission "Imperial Military: Build Claymore Complete"
+	invisible
+	non-blocking
+	repeat
+	landing
+	to offer
+		has "start: imperial"
+		has "imperial build claymore active"
+		"days since start" - "imperial build claymore start" >= 60
+	to complete
+		never
+	on accept
+		clear "imperial build claymore active"
+		"imperial build claymore start" = 0
+		"imperial build claymore days" = 0
+		"imperial claymore remaining" += 1
+		log `A replacement Claymore Class superheavy warship has been completed and added to the Imperial Reserve.`
+		dialog "Imperial Drydock reports that a replacement Claymore Class superheavy warship is complete and ready in the reserve."
+		fail
+
+mission "Imperial Military: Build Lucerne Complete"
+	invisible
+	non-blocking
+	repeat
+	landing
+	to offer
+		has "start: imperial"
+		has "imperial build lucerne active"
+		"days since start" - "imperial build lucerne start" >= 45
+	to complete
+		never
+	on accept
+		clear "imperial build lucerne active"
+		"imperial build lucerne start" = 0
+		"imperial build lucerne days" = 0
+		"imperial lucerne remaining" += 1
+		log `A replacement Lucerne Class superheavy warship has been completed and added to the Imperial Reserve.`
+		dialog "Imperial Drydock reports that a replacement Lucerne Class superheavy warship is complete and ready in the reserve."
+		fail
+
+mission "Imperial Military: Doctrine Hazard Upkeep"
+	invisible
+	non-blocking
+	repeat
+	landing
+	to offer
+		has "start: imperial"
+		"imperial doctrine" == 2
+		"imperial readiness" >= 1
+		"imperial treasury" >= 25000000
+	to complete
+		never
+	on accept
+		"imperial treasury" -= 25000000
+		fail
+
+mission "Imperial Military: Doctrine Fallback"
+	invisible
+	non-blocking
+	repeat
+	landing
+	to offer
+		has "start: imperial"
+		"imperial doctrine" == 2
+		"imperial readiness" >= 1
+		"imperial treasury" < 25000000
+	to complete
+		never
+	on accept
+		"imperial doctrine" = 0
+		fail "Imperial Military: Extra Pair 1"
+		fail "Imperial Military: Extra Pair 2"
+		fail "Imperial Military: Extra Pair 3"
+		fail "Imperial Military: Extra Pair 4"
+		dialog "Imperial Defense Command reports that the Imperial Treasury cannot cover Mobile Reserve hazard pay. Doctrine has reverted to Active Patrol."
+		fail
