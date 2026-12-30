@@ -18,6 +18,9 @@ start "imperial"
 	set "start: imperial"
 	set "tribute: The Capital"
 	"imperial treasury" = 1000000000000
+	"imperial claymore remaining" = 8
+	"imperial lucerne remaining" = 8
+	set "imperial superheavy counts initialized"
 
 
 conversation "imperial intro"

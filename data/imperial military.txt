@@ -1,3 +1,18 @@
+mission "Imperial Military: Init Superheavy Counts"
+	invisible
+	non-blocking
+	landing
+	to offer
+		has "start: imperial"
+		not "imperial superheavy counts initialized"
+	to complete
+		never
+	on accept
+		"imperial claymore remaining" = 8
+		"imperial lucerne remaining" = 8
+		set "imperial superheavy counts initialized"
+		fail
+
 mission "Imperial Military: Command Terminal"
 	name "Imperial Defense Command"
 	description "Access Imperial Defense Command on The Capital to manage fleet readiness."
@@ -16,18 +31,29 @@ conversation "imperial military menu"
 	label menu
 	`Imperial Defense Command — The Capital`
 	`	Imperial Treasury: &[credits@imperial treasury]`
-	`	Readiness Level: Stand Down (0 credits / jump)`
+	`	Claymore Class Remaining: &[imperial claymore remaining]`
+	`	Lucerne Class Remaining: &[imperial lucerne remaining]`
+	`	Claymore Class Lost: &[imperial lost claymore]`
+		to display
+			"imperial lost claymore" > 0
+	`	Lucerne Class Lost: &[imperial lost lucerne]`
+		to display
+			"imperial lost lucerne" > 0
+	`	Readiness Level: 0 — Stand Down (0 extra pairs, 0 / jump)`
 		to display
 			"imperial readiness" == 0
-	`	Readiness Level: Normal Patrol (5,000,000 credits / jump)`
+	`	Readiness Level: 1 (1 extra pair, 50,000,000 / jump)`
 		to display
 			"imperial readiness" == 1
-	`	Readiness Level: High Alert (25,000,000 credits / jump)`
+	`	Readiness Level: 2 (2 extra pairs, 100,000,000 / jump)`
 		to display
 			"imperial readiness" == 2
-	`	Readiness Level: Full Mobilization (100,000,000 credits / jump)`
+	`	Readiness Level: 3 (3 extra pairs, 150,000,000 / jump)`
 		to display
 			"imperial readiness" == 3
+	`	Readiness Level: 4 (4 extra pairs, 200,000,000 / jump)`
+		to display
+			"imperial readiness" == 4
 	choice
 		`	Change fleet readiness`
 			goto "readiness menu"
@@ -37,91 +63,284 @@ conversation "imperial military menu"
 	label "readiness menu"
 	`Imperial Fleet Readiness`
 	`	Imperial Treasury: &[credits@imperial treasury]`
-	`	Upkeep is drawn from the Imperial Treasury on each jump. Each readiness level deploys a fixed garrison that stays on station inside its assigned system and redeploys on your next jump.`
-	`	Stand Down — No garrison ships (0 / jump) [ACTIVE]`
+	`	Claymore Class Remaining: &[imperial claymore remaining]  |  Lucerne Class Remaining: &[imperial lucerne remaining]`
+	`	Upkeep is drawn from the Imperial Treasury on each jump. Extra Claymore & Lucerne pairs station permanently in Imperial Capital and Imperial Staging and deploy on your next jump. Destroyed or captured ships reduce your remaining count.`
+	`	Level 0 — Stand Down: 0 extra pairs (0 / jump) [ACTIVE]`
 		to display
 			"imperial readiness" == 0
-	`	Normal Patrol — 5 ships across Capital & Staging (5,000,000 / jump) [ACTIVE]`
+	`	Level 1: 1 extra pair — 1 Capital (50,000,000 / jump) [ACTIVE]`
 		to display
 			"imperial readiness" == 1
-	`	High Alert — 10 ships across Capital, Staging & Reserve (25,000,000 / jump) [ACTIVE]`
+	`	Level 2: 2 extra pairs — 1 Capital, 1 Staging (100,000,000 / jump) [ACTIVE]`
 		to display
 			"imperial readiness" == 2
-	`	Full Mobilization — 16 ships including Grose Bochse & Fusillade (100,000,000 / jump) [ACTIVE]`
+	`	Level 3: 3 extra pairs — 2 Capital, 1 Staging (150,000,000 / jump) [ACTIVE]`
 		to display
 			"imperial readiness" == 3
-	`	Insufficient funds in the Imperial Treasury for Normal Patrol (requires 5,000,000). Deposit funds via the Imperial Treasury Terminal.`
+	`	Level 4: 4 extra pairs — 2 Capital, 2 Staging (200,000,000 / jump) [ACTIVE]`
 		to display
-			"imperial treasury" < 5000000
-	`	Insufficient funds in the Imperial Treasury for High Alert (requires 25,000,000).`
+			"imperial readiness" == 4
+	`	Insufficient funds in the Imperial Treasury for Level 1 (requires 50,000,000).`
 		to display
-			"imperial treasury" >= 5000000
-			"imperial treasury" < 25000000
-	`	Insufficient funds in the Imperial Treasury for Full Mobilization (requires 100,000,000).`
+			"imperial treasury" < 50000000
+	`	Insufficient funds in the Imperial Treasury for Level 2 (requires 100,000,000).`
 		to display
-			"imperial treasury" >= 25000000
+			"imperial treasury" >= 50000000
 			"imperial treasury" < 100000000
+	`	Insufficient funds in the Imperial Treasury for Level 3 (requires 150,000,000).`
+		to display
+			"imperial treasury" >= 100000000
+			"imperial treasury" < 150000000
+	`	Insufficient funds in the Imperial Treasury for Level 4 (requires 200,000,000).`
+		to display
+			"imperial treasury" >= 150000000
+			"imperial treasury" < 200000000
+	`	Note: One or more higher readiness levels are unavailable due to remaining Claymore or Lucerne hull counts.`
+		to display
+			or
+				"imperial claymore remaining" < 4
+				"imperial lucerne remaining" < 4
 	choice
-		`	Stand Down (0 / jump)`
+		`	Level 0 — Stand Down (0 extra pairs, 0 / jump)`
 			to display
 				"imperial readiness" != 0
-			goto "set stand down"
-		`	Normal Patrol (5,000,000 / jump)`
+			goto "set level 0"
+		`	Level 1 (1 extra pair, 50,000,000 / jump)`
 			to display
 				"imperial readiness" != 1
-				"imperial treasury" >= 5000000
-			goto "set normal"
-		`	High Alert (25,000,000 / jump)`
+				"imperial treasury" >= 50000000
+				"imperial claymore remaining" >= 1
+				"imperial lucerne remaining" >= 1
+			goto "set level 1"
+		`	Level 2 (2 extra pairs, 100,000,000 / jump)`
 			to display
 				"imperial readiness" != 2
-				"imperial treasury" >= 25000000
-			goto "set high"
-		`	Full Mobilization (100,000,000 / jump)`
+				"imperial treasury" >= 100000000
+				"imperial claymore remaining" >= 2
+				"imperial lucerne remaining" >= 2
+			goto "set level 2"
+		`	Level 3 (3 extra pairs, 150,000,000 / jump)`
 			to display
 				"imperial readiness" != 3
-				"imperial treasury" >= 100000000
-			goto "set full"
+				"imperial treasury" >= 150000000
+				"imperial claymore remaining" >= 3
+				"imperial lucerne remaining" >= 3
+			goto "set level 3"
+		`	Level 4 (4 extra pairs, 200,000,000 / jump)`
+			to display
+				"imperial readiness" != 4
+				"imperial treasury" >= 200000000
+				"imperial claymore remaining" >= 4
+				"imperial lucerne remaining" >= 4
+			goto "set level 4"
 		`	Back to command menu.`
 			goto menu
 
-	label "set stand down"
+	label "set level 0"
 	action
 		"imperial readiness" = 0
-		fail "Imperial Military: Garrison Normal"
-		fail "Imperial Military: Garrison High"
-		fail "Imperial Military: Garrison Full"
-	`	All readiness garrisons ordered to stand down. They will withdraw on your next departure or jump.`
+		fail "Imperial Military: Extra Pair 1"
+		fail "Imperial Military: Extra Pair 2"
+		fail "Imperial Military: Extra Pair 3"
+		fail "Imperial Military: Extra Pair 4"
+	`	All extra readiness pairs ordered to stand down. They will withdraw on your next departure or jump. Permanent station guards remain on duty.`
 		goto "readiness menu"
 
-	label "set normal"
+	label "set level 1"
 	action
 		"imperial readiness" = 1
-		fail "Imperial Military: Garrison High"
-		fail "Imperial Military: Garrison Full"
-	`	Normal patrol readiness activated (5 ships: 3 in Imperial Capital, 2 in Imperial Staging). Garrisons will deploy on your next jump.`
+		fail "Imperial Military: Extra Pair 2"
+		fail "Imperial Military: Extra Pair 3"
+		fail "Imperial Military: Extra Pair 4"
+	`	Readiness Level 1 activated (1 extra Claymore + 1 extra Lucerne assigned to Imperial Capital). Changes apply on your next jump.`
 		goto "readiness menu"
 
-	label "set high"
+	label "set level 2"
 	action
 		"imperial readiness" = 2
-		fail "Imperial Military: Garrison Normal"
-		fail "Imperial Military: Garrison Full"
-	`	High alert activated (10 ships: 5 in Imperial Capital, 3 in Imperial Staging, 2 in Reserve). Garrisons will deploy on your next jump.`
+		fail "Imperial Military: Extra Pair 3"
+		fail "Imperial Military: Extra Pair 4"
+	`	Readiness Level 2 activated (1 extra pair in Imperial Capital, 1 in Imperial Staging). Changes apply on your next jump.`
 		goto "readiness menu"
 
-	label "set full"
+	label "set level 3"
 	action
 		"imperial readiness" = 3
-		fail "Imperial Military: Garrison Normal"
-		fail "Imperial Military: Garrison High"
-	`	Full mobilization ordered (16 ships: 8 in Imperial Capital, 5 in Imperial Staging, 3 in Reserve). Garrisons will deploy on your next jump.`
+		fail "Imperial Military: Extra Pair 4"
+	`	Readiness Level 3 activated (2 extra pairs in Imperial Capital, 1 in Imperial Staging). Changes apply on your next jump.`
+		goto "readiness menu"
+
+	label "set level 4"
+	action
+		"imperial readiness" = 4
+	`	Readiness Level 4 activated (2 extra pairs in Imperial Capital, 2 in Imperial Staging). Changes apply on your next jump.`
 		goto "readiness menu"
 
 	label close
 	`	Imperial Defense Command session closed.`
 		decline
 
-mission "Imperial Military: Garrison Normal"
+mission "Imperial Military: Extra Pair 1"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" >= 1
+		not "Imperial Military: Extra Pair 1: active"
+	to complete
+		never
+	to fail
+		"imperial readiness" < 1
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Capital"
+		to spawn
+			"imperial claymore remaining" >= 1
+		to despawn
+			"imperial readiness" < 1
+		on kill
+			"imperial claymore remaining" -= 1
+			"imperial lost claymore" += 1
+			log `A Claymore Class superheavy warship (ICV Dominion) was lost defending Imperial Capital.`
+		ship "IC: Claymore Class (Security)" "ICV Dominion"
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Capital"
+		to spawn
+			"imperial lucerne remaining" >= 1
+		to despawn
+			"imperial readiness" < 1
+		on kill
+			"imperial lucerne remaining" -= 1
+			"imperial lost lucerne" += 1
+			log `A Lucerne Class superheavy warship (ICV Mandate) was lost defending Imperial Capital.`
+		ship "IC: Lucerne Class (Security)" "ICV Mandate"
+
+mission "Imperial Military: Extra Pair 2"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" >= 2
+		not "Imperial Military: Extra Pair 2: active"
+	to complete
+		never
+	to fail
+		"imperial readiness" < 2
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Staging"
+		to spawn
+			"imperial claymore remaining" >= 2
+		to despawn
+			"imperial readiness" < 2
+		on kill
+			"imperial claymore remaining" -= 1
+			"imperial lost claymore" += 1
+			log `A Claymore Class superheavy warship (ICV Warden) was lost defending Imperial Staging.`
+		ship "IC: Claymore Class (Security)" "ICV Warden"
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Staging"
+		to spawn
+			"imperial lucerne remaining" >= 2
+		to despawn
+			"imperial readiness" < 2
+		on kill
+			"imperial lucerne remaining" -= 1
+			"imperial lost lucerne" += 1
+			log `A Lucerne Class superheavy warship (ICV Vanguard) was lost defending Imperial Staging.`
+		ship "IC: Lucerne Class (Security)" "ICV Vanguard"
+
+mission "Imperial Military: Extra Pair 3"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" >= 3
+		not "Imperial Military: Extra Pair 3: active"
+	to complete
+		never
+	to fail
+		"imperial readiness" < 3
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Capital"
+		to spawn
+			"imperial claymore remaining" >= 3
+		to despawn
+			"imperial readiness" < 3
+		on kill
+			"imperial claymore remaining" -= 1
+			"imperial lost claymore" += 1
+			log `A Claymore Class superheavy warship (ICV Praetor) was lost defending Imperial Capital.`
+		ship "IC: Claymore Class (Security)" "ICV Praetor"
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Capital"
+		to spawn
+			"imperial lucerne remaining" >= 3
+		to despawn
+			"imperial readiness" < 3
+		on kill
+			"imperial lucerne remaining" -= 1
+			"imperial lost lucerne" += 1
+			log `A Lucerne Class superheavy warship (ICV Regent) was lost defending Imperial Capital.`
+		ship "IC: Lucerne Class (Security)" "ICV Regent"
+
+mission "Imperial Military: Extra Pair 4"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" >= 4
+		not "Imperial Military: Extra Pair 4: active"
+	to complete
+		never
+	to fail
+		"imperial readiness" < 4
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Staging"
+		to spawn
+			"imperial claymore remaining" >= 4
+		to despawn
+			"imperial readiness" < 4
+		on kill
+			"imperial claymore remaining" -= 1
+			"imperial lost claymore" += 1
+			log `A Claymore Class superheavy warship (ICV Edict) was lost defending Imperial Staging.`
+		ship "IC: Claymore Class (Security)" "ICV Edict"
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Staging"
+		to spawn
+			"imperial lucerne remaining" >= 4
+		to despawn
+			"imperial readiness" < 4
+		on kill
+			"imperial lucerne remaining" -= 1
+			"imperial lost lucerne" += 1
+			log `A Lucerne Class superheavy warship (ICV Paladin) was lost defending Imperial Staging.`
+		ship "IC: Lucerne Class (Security)" "ICV Paladin"
+
+mission "Imperial Military: Upkeep 1"
 	invisible
 	non-blocking
 	repeat
@@ -129,34 +348,14 @@ mission "Imperial Military: Garrison Normal"
 	to offer
 		has "start: imperial"
 		"imperial readiness" == 1
-		not "Imperial Military: Garrison Normal: active"
+		"imperial treasury" >= 50000000
 	to complete
 		never
-	to fail
-		"imperial readiness" != 1
-	npc
-		government "Imperium"
-		personality heroic vindictive staying surveillance waiting
-		system "Imperial Capital"
-		to despawn
-			"imperial readiness" != 1
-		fleet
-			names "imperial"
-			variant
-				"IC: AP-7 Sentinel (Protection)" 2
-				"IC: Culverin Class (Protection)" 1
-	npc
-		government "Imperium"
-		personality heroic vindictive staying surveillance waiting
-		system "Imperial Staging"
-		to despawn
-			"imperial readiness" != 1
-		fleet
-			names "imperial"
-			variant
-				"IC: AP-7 Sentinel (Protection)" 2
+	on accept
+		"imperial treasury" -= 50000000
+		fail
 
-mission "Imperial Military: Garrison High"
+mission "Imperial Military: Upkeep 2"
 	invisible
 	non-blocking
 	repeat
@@ -164,138 +363,41 @@ mission "Imperial Military: Garrison High"
 	to offer
 		has "start: imperial"
 		"imperial readiness" == 2
-		not "Imperial Military: Garrison High: active"
-	to complete
-		never
-	to fail
-		"imperial readiness" != 2
-	npc
-		government "Imperium"
-		personality heroic vindictive staying surveillance waiting
-		system "Imperial Capital"
-		to despawn
-			"imperial readiness" != 2
-		fleet
-			names "imperial"
-			variant
-				"IC: AP-7 Sentinel (Protection)" 3
-				"IC: Culverin Class (Protection)" 1
-				"IC: Grose Bochse Class (Protection)" 1
-	npc
-		government "Imperium"
-		personality heroic vindictive staying surveillance waiting
-		system "Imperial Staging"
-		to despawn
-			"imperial readiness" != 2
-		fleet
-			names "imperial"
-			variant
-				"IC: AP-7 Sentinel (Protection)" 2
-				"IC: Culverin Class (Protection)" 1
-	npc
-		government "Imperium"
-		personality heroic vindictive staying surveillance waiting
-		system "Reserve"
-		to despawn
-			"imperial readiness" != 2
-		fleet
-			names "imperial"
-			variant
-				"IC: AP-7 Sentinel (Protection)" 2
-
-mission "Imperial Military: Garrison Full"
-	invisible
-	non-blocking
-	repeat
-	entering
-	to offer
-		has "start: imperial"
-		"imperial readiness" == 3
-		not "Imperial Military: Garrison Full: active"
-	to complete
-		never
-	to fail
-		"imperial readiness" != 3
-	npc
-		government "Imperium"
-		personality heroic vindictive staying surveillance waiting
-		system "Imperial Capital"
-		to despawn
-			"imperial readiness" != 3
-		fleet
-			names "imperial"
-			variant
-				"IC: AP-7 Sentinel (Protection)" 4
-				"IC: Culverin Class (Protection)" 2
-				"IC: Grose Bochse Class (Protection)" 1
-				"IC: AP-22 Fusillade (Protection)" 1
-	npc
-		government "Imperium"
-		personality heroic vindictive staying surveillance waiting
-		system "Imperial Staging"
-		to despawn
-			"imperial readiness" != 3
-		fleet
-			names "imperial"
-			variant
-				"IC: AP-7 Sentinel (Protection)" 3
-				"IC: Culverin Class (Protection)" 1
-				"IC: Grose Bochse Class (Protection)" 1
-	npc
-		government "Imperium"
-		personality heroic vindictive staying surveillance waiting
-		system "Reserve"
-		to despawn
-			"imperial readiness" != 3
-		fleet
-			names "imperial"
-			variant
-				"IC: AP-7 Sentinel (Protection)" 2
-				"IC: Culverin Class (Protection)" 1
-
-mission "Imperial Military: Upkeep Normal"
-	invisible
-	non-blocking
-	repeat
-	entering
-	to offer
-		has "start: imperial"
-		"imperial readiness" == 1
-		"imperial treasury" >= 5000000
-	to complete
-		never
-	on accept
-		"imperial treasury" -= 5000000
-		fail
-
-mission "Imperial Military: Upkeep High"
-	invisible
-	non-blocking
-	repeat
-	entering
-	to offer
-		has "start: imperial"
-		"imperial readiness" == 2
-		"imperial treasury" >= 25000000
-	to complete
-		never
-	on accept
-		"imperial treasury" -= 25000000
-		fail
-
-mission "Imperial Military: Upkeep Full"
-	invisible
-	non-blocking
-	repeat
-	entering
-	to offer
-		has "start: imperial"
-		"imperial readiness" == 3
 		"imperial treasury" >= 100000000
 	to complete
 		never
 	on accept
 		"imperial treasury" -= 100000000
+		fail
+
+mission "Imperial Military: Upkeep 3"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" == 3
+		"imperial treasury" >= 150000000
+	to complete
+		never
+	on accept
+		"imperial treasury" -= 150000000
+		fail
+
+mission "Imperial Military: Upkeep 4"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" == 4
+		"imperial treasury" >= 200000000
+	to complete
+		never
+	on accept
+		"imperial treasury" -= 200000000
 		fail
 
 mission "Imperial Military: Insufficient Funds"
@@ -308,21 +410,25 @@ mission "Imperial Military: Insufficient Funds"
 		or
 			and
 				"imperial readiness" == 1
-				"imperial treasury" < 5000000
+				"imperial treasury" < 50000000
 			and
 				"imperial readiness" == 2
-				"imperial treasury" < 25000000
+				"imperial treasury" < 100000000
 			and
 				"imperial readiness" == 3
-				"imperial treasury" < 100000000
+				"imperial treasury" < 150000000
+			and
+				"imperial readiness" == 4
+				"imperial treasury" < 200000000
 	to complete
 		never
 	on accept
 		"imperial readiness" = 0
-		fail "Imperial Military: Garrison Normal"
-		fail "Imperial Military: Garrison High"
-		fail "Imperial Military: Garrison Full"
-		dialog "Imperial Defense Command reports that the Imperial Treasury cannot cover current fleet upkeep. Readiness garrisons have been stood down."
+		fail "Imperial Military: Extra Pair 1"
+		fail "Imperial Military: Extra Pair 2"
+		fail "Imperial Military: Extra Pair 3"
+		fail "Imperial Military: Extra Pair 4"
+		dialog "Imperial Defense Command reports that the Imperial Treasury cannot cover current fleet upkeep. Extra readiness pairs have been stood down."
 		fail
 
 mission "Imperial Military: Permanent Superheavy Guard"
