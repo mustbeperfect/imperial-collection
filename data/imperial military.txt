@@ -1,0 +1,231 @@
+event "imperial readiness: stand down"
+	system "Imperial Capital"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+	system "Imperial Staging"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+	system "Reserve"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+
+event "imperial readiness: normal"
+	system "Imperial Capital"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+		add fleet "Imperial Protection Light" 1200
+	system "Imperial Staging"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+		add fleet "Imperial Protection Light" 1600
+	system "Reserve"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+
+event "imperial readiness: high"
+	system "Imperial Capital"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+		add fleet "Imperial Protection Medium" 600
+	system "Imperial Staging"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+		add fleet "Imperial Protection Medium" 900
+	system "Reserve"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+		add fleet "Imperial Protection Light" 1800
+
+event "imperial readiness: full"
+	system "Imperial Capital"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+		add fleet "Imperial Protection Heavy" 360
+	system "Imperial Staging"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+		add fleet "Imperial Protection Heavy" 540
+	system "Reserve"
+		remove fleet "Imperial Protection Light"
+		remove fleet "Imperial Protection Medium"
+		remove fleet "Imperial Protection Heavy"
+		add fleet "Imperial Protection Medium" 1200
+
+mission "Imperial Military: Command Terminal"
+	name "Imperial Defense Command"
+	description "Access Imperial Defense Command on The Capital to manage fleet readiness."
+	job
+	repeat
+	source "The Capital"
+	destination "The Capital"
+	to offer
+		has "license: Imperial Seal"
+	on accept
+		fail
+		conversation "imperial military menu"
+
+conversation "imperial military menu"
+	scene "land/alvoradapalace1"
+	label menu
+	`Imperial Defense Command — The Capital`
+	`	Imperial Treasury: &[credits@imperial treasury]`
+	`	Readiness Level: Stand Down (0 credits / jump)`
+		to display
+			"imperial readiness" == 0
+	`	Readiness Level: Normal Patrol (5,000,000 credits / jump)`
+		to display
+			"imperial readiness" == 1
+	`	Readiness Level: High Alert (25,000,000 credits / jump)`
+		to display
+			"imperial readiness" == 2
+	`	Readiness Level: Full Mobilization (100,000,000 credits / jump)`
+		to display
+			"imperial readiness" == 3
+	choice
+		`	Change fleet readiness`
+			goto "readiness menu"
+		`	Close terminal.`
+			goto close
+
+	label "readiness menu"
+	`Imperial Fleet Readiness`
+	`	Upkeep is drawn from the Imperial Treasury on each jump. Higher readiness increases patrol ship size and spawn frequency across Imperial space.`
+	`	Stand Down — No additional patrols (0 / jump)`
+	`	Normal Patrol — Light patrols in Capital & Staging (5,000,000 / jump)`
+	`	High Alert — Heavy patrols in Capital, Staging & Reserve (25,000,000 / jump)`
+	`	Full Mobilization — Warfleets across all Imperial systems (100,000,000 / jump)`
+	choice
+		`	Stand Down (0 / jump)`
+			to display
+				"imperial readiness" != 0
+			goto "set stand down"
+		`	Normal Patrol (5,000,000 / jump)`
+			to display
+				"imperial readiness" != 1
+				"imperial treasury" >= 5000000
+			goto "set normal"
+		`	High Alert (25,000,000 / jump)`
+			to display
+				"imperial readiness" != 2
+				"imperial treasury" >= 25000000
+			goto "set high"
+		`	Full Mobilization (100,000,000 / jump)`
+			to display
+				"imperial readiness" != 3
+				"imperial treasury" >= 100000000
+			goto "set full"
+		`	Back to command menu.`
+			goto menu
+
+	label "set stand down"
+	action
+		"imperial readiness" = 0
+		event "imperial readiness: stand down"
+	`	All extra readiness patrols have been stood down.`
+		goto "readiness menu"
+
+	label "set normal"
+	action
+		"imperial readiness" = 1
+		event "imperial readiness: normal"
+	`	Normal patrol readiness activated. Light protection fleets dispatched to Imperial Capital and Imperial Staging.`
+		goto "readiness menu"
+
+	label "set high"
+	action
+		"imperial readiness" = 2
+		event "imperial readiness: high"
+	`	High alert activated. Medium protection fleets dispatched to Imperial Capital and Imperial Staging, with light patrols in Reserve.`
+		goto "readiness menu"
+
+	label "set full"
+	action
+		"imperial readiness" = 3
+		event "imperial readiness: full"
+	`	Full mobilization ordered. Heavy protection warfleets dispatched across Imperial Capital, Imperial Staging, and Reserve.`
+		goto "readiness menu"
+
+	label close
+	`	Imperial Defense Command session closed.`
+		decline
+
+mission "Imperial Military: Upkeep Normal"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" == 1
+		"imperial treasury" >= 5000000
+	to complete
+		never
+	on accept
+		"imperial treasury" -= 5000000
+		fail
+
+mission "Imperial Military: Upkeep High"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" == 2
+		"imperial treasury" >= 25000000
+	to complete
+		never
+	on accept
+		"imperial treasury" -= 25000000
+		fail
+
+mission "Imperial Military: Upkeep Full"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" == 3
+		"imperial treasury" >= 100000000
+	to complete
+		never
+	on accept
+		"imperial treasury" -= 100000000
+		fail
+
+mission "Imperial Military: Insufficient Funds"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		or
+			and
+				"imperial readiness" == 1
+				"imperial treasury" < 5000000
+			and
+				"imperial readiness" == 2
+				"imperial treasury" < 25000000
+			and
+				"imperial readiness" == 3
+				"imperial treasury" < 100000000
+	to complete
+		never
+	on accept
+		"imperial readiness" = 0
+		event "imperial readiness: stand down"
+		dialog "Imperial Defense Command reports that the Imperial Treasury cannot cover current fleet upkeep. Readiness fleets have been stood down."
+		fail

@@ -1,0 +1,96 @@
+phrase "imperial"
+	word
+		"ICV "
+	word
+		"Aegis"
+		"Bastion"
+		"Citadel"
+		"Dominion"
+		"Edict"
+		"Foundry"
+		"Imperator"
+		"Mandate"
+		"Obsidian"
+		"Paladin"
+		"Praetor"
+		"Regent"
+		"Sovereign"
+		"Vanguard"
+		"Warden"
+	word
+		" I"
+		" II"
+		" III"
+		" IV"
+		" V"
+		" VI"
+		" VII"
+		" VIII"
+		" IX"
+		" X"
+
+fleet "Imperial Fleet"
+	government "Imperium"
+	names "imperial"
+	cargo 0
+	personality
+		heroic
+		vindictive
+	variant 2
+		"IC: AP-7 Sentinel (Protection)" 2
+		"IC: Culverin Class (Protection)"
+	variant 1
+		"IC: Grose Bochse Class (Protection)"
+		"IC: AP-7 Sentinel (Protection)" 2
+
+fleet "Imperial Protection Light"
+	government "Imperium"
+	names "imperial"
+	cargo 0
+	personality
+		heroic
+		opportunistic
+	variant 3
+		"IC: AP-7 Sentinel (Protection)"
+	variant 2
+		"IC: AP-7 Sentinel (Protection)" 2
+	variant 1
+		"IC: Culverin Class (Protection)"
+		"IC: AP-7 Sentinel (Protection)"
+
+fleet "Imperial Protection Medium"
+	government "Imperium"
+	names "imperial"
+	cargo 0
+	personality
+		heroic
+		vindictive
+	variant 3
+		"IC: Culverin Class (Protection)"
+		"IC: AP-7 Sentinel (Protection)" 2
+	variant 2
+		"IC: Grose Bochse Class (Protection)"
+		"IC: AP-7 Sentinel (Protection)" 2
+	variant 1
+		"IC: Grose Bochse Class (Protection)"
+		"IC: Culverin Class (Protection)"
+
+fleet "Imperial Protection Heavy"
+	government "Imperium"
+	names "imperial"
+	cargo 0
+	personality
+		heroic
+		vindictive
+	variant 3
+		"IC: Grose Bochse Class (Protection)"
+		"IC: Culverin Class (Protection)"
+		"IC: AP-7 Sentinel (Protection)" 2
+	variant 2
+		"IC: AP-22 Fusillade (Protection)"
+		"IC: AP-7 Sentinel (Protection)" 3
+	variant 1
+		"IC: AP-22 Fusillade (Protection)"
+		"IC: Grose Bochse Class (Protection)"
+		"IC: Culverin Class (Protection)"
+		"IC: AP-7 Sentinel (Protection)" 2
