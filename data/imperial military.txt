@@ -1,67 +1,3 @@
-event "imperial readiness: stand down"
-	system "Imperial Capital"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-	system "Imperial Staging"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-	system "Reserve"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-
-event "imperial readiness: normal"
-	system "Imperial Capital"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-		add fleet "Imperial Protection Light" 1200
-	system "Imperial Staging"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-		add fleet "Imperial Protection Light" 1600
-	system "Reserve"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-
-event "imperial readiness: high"
-	system "Imperial Capital"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-		add fleet "Imperial Protection Medium" 600
-	system "Imperial Staging"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-		add fleet "Imperial Protection Medium" 900
-	system "Reserve"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-		add fleet "Imperial Protection Light" 1800
-
-event "imperial readiness: full"
-	system "Imperial Capital"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-		add fleet "Imperial Protection Heavy" 360
-	system "Imperial Staging"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-		add fleet "Imperial Protection Heavy" 540
-	system "Reserve"
-		remove fleet "Imperial Protection Light"
-		remove fleet "Imperial Protection Medium"
-		remove fleet "Imperial Protection Heavy"
-		add fleet "Imperial Protection Medium" 1200
-
 mission "Imperial Military: Command Terminal"
 	name "Imperial Defense Command"
 	description "Access Imperial Defense Command on The Capital to manage fleet readiness."
@@ -101,17 +37,17 @@ conversation "imperial military menu"
 	label "readiness menu"
 	`Imperial Fleet Readiness`
 	`	Imperial Treasury: &[credits@imperial treasury]`
-	`	Upkeep is drawn from the Imperial Treasury on each jump. Higher readiness increases patrol ship size and spawn frequency across Imperial space.`
-	`	Stand Down — No additional patrols (0 / jump) [ACTIVE]`
+	`	Upkeep is drawn from the Imperial Treasury on each jump. Each readiness level deploys a fixed garrison that stays on station inside its assigned system and redeploys on your next jump.`
+	`	Stand Down — No garrison ships (0 / jump) [ACTIVE]`
 		to display
 			"imperial readiness" == 0
-	`	Normal Patrol — Light patrols in Capital & Staging (5,000,000 / jump) [ACTIVE]`
+	`	Normal Patrol — 5 ships across Capital & Staging (5,000,000 / jump) [ACTIVE]`
 		to display
 			"imperial readiness" == 1
-	`	High Alert — Heavy patrols in Capital, Staging & Reserve (25,000,000 / jump) [ACTIVE]`
+	`	High Alert — 10 ships across Capital, Staging & Reserve (25,000,000 / jump) [ACTIVE]`
 		to display
 			"imperial readiness" == 2
-	`	Full Mobilization — Warfleets across all Imperial systems (100,000,000 / jump) [ACTIVE]`
+	`	Full Mobilization — 16 ships including Grose Bochse & Fusillade (100,000,000 / jump) [ACTIVE]`
 		to display
 			"imperial readiness" == 3
 	`	Insufficient funds in the Imperial Treasury for Normal Patrol (requires 5,000,000). Deposit funds via the Imperial Treasury Terminal.`
@@ -151,34 +87,171 @@ conversation "imperial military menu"
 	label "set stand down"
 	action
 		"imperial readiness" = 0
-		event "imperial readiness: stand down"
-	`	All extra readiness patrols have been stood down.`
+		fail "Imperial Military: Garrison Normal"
+		fail "Imperial Military: Garrison High"
+		fail "Imperial Military: Garrison Full"
+	`	All readiness garrisons ordered to stand down. They will withdraw on your next departure or jump.`
 		goto "readiness menu"
 
 	label "set normal"
 	action
 		"imperial readiness" = 1
-		event "imperial readiness: normal"
-	`	Normal patrol readiness activated. Light protection fleets dispatched to Imperial Capital and Imperial Staging.`
+		fail "Imperial Military: Garrison High"
+		fail "Imperial Military: Garrison Full"
+	`	Normal patrol readiness activated (5 ships: 3 in Imperial Capital, 2 in Imperial Staging). Garrisons will deploy on your next jump.`
 		goto "readiness menu"
 
 	label "set high"
 	action
 		"imperial readiness" = 2
-		event "imperial readiness: high"
-	`	High alert activated. Medium protection fleets dispatched to Imperial Capital and Imperial Staging, with light patrols in Reserve.`
+		fail "Imperial Military: Garrison Normal"
+		fail "Imperial Military: Garrison Full"
+	`	High alert activated (10 ships: 5 in Imperial Capital, 3 in Imperial Staging, 2 in Reserve). Garrisons will deploy on your next jump.`
 		goto "readiness menu"
 
 	label "set full"
 	action
 		"imperial readiness" = 3
-		event "imperial readiness: full"
-	`	Full mobilization ordered. Heavy protection warfleets dispatched across Imperial Capital, Imperial Staging, and Reserve.`
+		fail "Imperial Military: Garrison Normal"
+		fail "Imperial Military: Garrison High"
+	`	Full mobilization ordered (16 ships: 8 in Imperial Capital, 5 in Imperial Staging, 3 in Reserve). Garrisons will deploy on your next jump.`
 		goto "readiness menu"
 
 	label close
 	`	Imperial Defense Command session closed.`
 		decline
+
+mission "Imperial Military: Garrison Normal"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" == 1
+		not "Imperial Military: Garrison Normal: active"
+	to complete
+		never
+	to fail
+		"imperial readiness" != 1
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Capital"
+		to despawn
+			"imperial readiness" != 1
+		fleet
+			names "imperial"
+			variant
+				"IC: AP-7 Sentinel (Protection)" 2
+				"IC: Culverin Class (Protection)" 1
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Staging"
+		to despawn
+			"imperial readiness" != 1
+		fleet
+			names "imperial"
+			variant
+				"IC: AP-7 Sentinel (Protection)" 2
+
+mission "Imperial Military: Garrison High"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" == 2
+		not "Imperial Military: Garrison High: active"
+	to complete
+		never
+	to fail
+		"imperial readiness" != 2
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Capital"
+		to despawn
+			"imperial readiness" != 2
+		fleet
+			names "imperial"
+			variant
+				"IC: AP-7 Sentinel (Protection)" 3
+				"IC: Culverin Class (Protection)" 1
+				"IC: Grose Bochse Class (Protection)" 1
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Staging"
+		to despawn
+			"imperial readiness" != 2
+		fleet
+			names "imperial"
+			variant
+				"IC: AP-7 Sentinel (Protection)" 2
+				"IC: Culverin Class (Protection)" 1
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Reserve"
+		to despawn
+			"imperial readiness" != 2
+		fleet
+			names "imperial"
+			variant
+				"IC: AP-7 Sentinel (Protection)" 2
+
+mission "Imperial Military: Garrison Full"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial readiness" == 3
+		not "Imperial Military: Garrison Full: active"
+	to complete
+		never
+	to fail
+		"imperial readiness" != 3
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Capital"
+		to despawn
+			"imperial readiness" != 3
+		fleet
+			names "imperial"
+			variant
+				"IC: AP-7 Sentinel (Protection)" 4
+				"IC: Culverin Class (Protection)" 2
+				"IC: Grose Bochse Class (Protection)" 1
+				"IC: AP-22 Fusillade (Protection)" 1
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Imperial Staging"
+		to despawn
+			"imperial readiness" != 3
+		fleet
+			names "imperial"
+			variant
+				"IC: AP-7 Sentinel (Protection)" 3
+				"IC: Culverin Class (Protection)" 1
+				"IC: Grose Bochse Class (Protection)" 1
+	npc
+		government "Imperium"
+		personality heroic vindictive staying surveillance waiting
+		system "Reserve"
+		to despawn
+			"imperial readiness" != 3
+		fleet
+			names "imperial"
+			variant
+				"IC: AP-7 Sentinel (Protection)" 2
+				"IC: Culverin Class (Protection)" 1
 
 mission "Imperial Military: Upkeep Normal"
 	invisible
@@ -246,6 +319,8 @@ mission "Imperial Military: Insufficient Funds"
 		never
 	on accept
 		"imperial readiness" = 0
-		event "imperial readiness: stand down"
-		dialog "Imperial Defense Command reports that the Imperial Treasury cannot cover current fleet upkeep. Readiness fleets have been stood down."
+		fail "Imperial Military: Garrison Normal"
+		fail "Imperial Military: Garrison High"
+		fail "Imperial Military: Garrison Full"
+		dialog "Imperial Defense Command reports that the Imperial Treasury cannot cover current fleet upkeep. Readiness garrisons have been stood down."
 		fail
