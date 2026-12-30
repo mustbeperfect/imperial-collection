@@ -60,3 +60,38 @@ ship "IC: AP-22 Fusillade" "IC: AP-22 Fusillade (Protection)"
 		"Hyperdrive"
 		"A860 Atomic Thruster" 2
 		"A865 Atomic Steering" 2
+
+ship "IC: Lucerne Class" "IC: Lucerne Class (Security)"
+	outfits
+		"Particle Cannon" 12
+		"Plasma Turret" 24
+		"Electron Turret" 16
+		"Heavy Laser Turret" 11
+		"Heavy Anti-Missile Turret" 10
+		"Armageddon Core" 16
+		"LP576a Battery Pack" 6
+		"D94-YV Shield Generator" 16
+		"Liquid Helium Cooler" 20
+		"Security Station" 40
+		"Catalytic Ramscoop"
+		"Jump Drive"
+		"A860 Atomic Thruster" 4
+		"A865 Atomic Steering" 4
+
+ship "IC: Claymore Class" "IC: Claymore Class (Security)"
+	outfits
+		"Particle Cannon" 12
+		"Plasma Cannon" 8
+		"Plasma Turret" 44
+		"Electron Turret" 24
+		"Heavy Laser Turret" 18
+		"Heavy Anti-Missile Turret" 16
+		"Armageddon Core" 24
+		"LP576a Battery Pack" 8
+		"D94-YV Shield Generator" 24
+		"Liquid Helium Cooler" 30
+		"Security Station" 60
+		"Catalytic Ramscoop"
+		"Jump Drive"
+		"A860 Atomic Thruster" 4
+		"A865 Atomic Steering" 4
