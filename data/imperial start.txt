@@ -21,7 +21,7 @@ start "imperial"
 
 conversation "imperial intro"
 	scene "land/alvoradapalace2"
-	`Enter your name to begin:`
+	`While you are addressed by Empire within your inner circle, choose a name for public use.`
 	name
 	`You wake up with the feeling of liquid soaked abnormally deep into your skin. You look up and see the blurry outlines of people in white gowns surrounding you. It takes you a few moments to gain composure as a team of doctors assess your vitals and run checks on you with painstaking precision. By the time they’re done, you’re wide awake.`
 	`	“Welcome to the 31st century, Empire.” a man states. You look to your left and see Liam; your Executive Advisor.`

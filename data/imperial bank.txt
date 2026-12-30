@@ -1,0 +1,212 @@
+mission "Imperial Bank: Access Treasury"
+	name "Imperial Treasury Terminal"
+	description "Access the Imperial Reserve on The Capital to manage funds."
+	job
+	repeat
+	source "The Capital"
+	destination "The Capital"
+	to offer
+		has "license: Imperial Seal"
+	on accept
+		fail
+		conversation "imperial bank menu"
+
+conversation "imperial bank menu"
+	scene "land/alvoradapalace2"
+	label menu
+	`Imperial Reserve Terminal — The Capital`
+	`	Personal Credits: &[credits@credits]`
+	`	Imperial Treasury: &[credits@imperial treasury]`
+	`	Daily Yield: 0.02% (~7.6% APY)`
+	`	Executive Stipend: Off`
+		to display
+			"imperial stipend" == 0
+	`	Executive Stipend: &[credits@imperial stipend] per jump`
+		to display
+			"imperial stipend" > 0
+	choice
+		`	Deposit 10,000,000`
+			to display
+				credits >= 10000000
+			goto "dep 10m"
+		`	Deposit 100,000,000`
+			to display
+				credits >= 100000000
+			goto "dep 100m"
+		`	Deposit 1,000,000,000`
+			to display
+				credits >= 1000000000
+			goto "dep 1b"
+		`	Withdraw 10,000,000`
+			to display
+				"imperial treasury" >= 10000000
+			goto "wd 10m"
+		`	Withdraw 100,000,000`
+			to display
+				"imperial treasury" >= 100000000
+			goto "wd 100m"
+		`	Withdraw 1,000,000,000`
+			to display
+				"imperial treasury" >= 1000000000
+			goto "wd 1b"
+		`	Executive stipend settings`
+			goto "stipend menu"
+		`	Close terminal.`
+			goto close
+
+	label "stipend menu"
+	`Executive Stipend Policy`
+	`	Current Setting: Off`
+		to display
+			"imperial stipend" == 0
+	`	Current Setting: &[credits@imperial stipend] per jump`
+		to display
+			"imperial stipend" > 0
+	`	Stipend payouts transfer from the Imperial Treasury only when sufficient funds are available (never overdraws).`
+	choice
+		`	Disable stipend`
+			to display
+				"imperial stipend" != 0
+			goto "stipend off"
+		`	Set stipend to 1,000,000`
+			to display
+				"imperial stipend" != 1000000
+			goto "stipend 1m"
+		`	Set stipend to 10,000,000`
+			to display
+				"imperial stipend" != 10000000
+			goto "stipend 10m"
+		`	Set stipend to 100,000,000`
+			to display
+				"imperial stipend" != 100000000
+			goto "stipend 100m"
+		`	Back to terminal.`
+			goto menu
+
+	label "stipend off"
+	action
+		"imperial stipend" = 0
+	`	Executive stipend disabled.`
+		goto "stipend menu"
+
+	label "stipend 1m"
+	action
+		"imperial stipend" = 1000000
+	`	Executive stipend set to 1,000,000 credits per jump.`
+		goto "stipend menu"
+
+	label "stipend 10m"
+	action
+		"imperial stipend" = 10000000
+	`	Executive stipend set to 10,000,000 credits per jump.`
+		goto "stipend menu"
+
+	label "stipend 100m"
+	action
+		"imperial stipend" = 100000000
+	`	Executive stipend set to 100,000,000 credits per jump.`
+		goto "stipend menu"
+
+	label "dep 10m"
+	action
+		payment -10000000
+		"imperial treasury" += 10000000
+	`	Transferred 10,000,000 credits to the Imperial Treasury.`
+		goto menu
+
+	label "dep 100m"
+	action
+		payment -100000000
+		"imperial treasury" += 100000000
+	`	Transferred 100,000,000 credits to the Imperial Treasury.`
+		goto menu
+
+	label "dep 1b"
+	action
+		payment -1000000000
+		"imperial treasury" += 1000000000
+	`	Transferred 1,000,000,000 credits to the Imperial Treasury.`
+		goto menu
+
+	label "wd 10m"
+	action
+		payment 10000000
+		"imperial treasury" -= 10000000
+	`	Withdrew 10,000,000 credits from the Imperial Treasury.`
+		goto menu
+
+	label "wd 100m"
+	action
+		payment 100000000
+		"imperial treasury" -= 100000000
+	`	Withdrew 100,000,000 credits from the Imperial Treasury.`
+		goto menu
+
+	label "wd 1b"
+	action
+		payment 1000000000
+		"imperial treasury" -= 1000000000
+	`	Withdrew 1,000,000,000 credits from the Imperial Treasury.`
+		goto menu
+
+	label close
+	`	Imperial Reserve session closed.`
+		decline
+
+mission "Imperial Bank: Daily Interest"
+	invisible
+	landing
+	to offer
+		has "start: imperial"
+	to complete
+		never
+	on daily
+		"imperial treasury" += "imperial treasury" / 5000
+
+mission "Imperial Bank: Stipend 1M"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial stipend" == 1000000
+		"imperial treasury" >= 1000000
+	to complete
+		never
+	on accept
+		"imperial treasury" -= 1000000
+		payment 1000000
+		fail
+
+mission "Imperial Bank: Stipend 10M"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial stipend" == 10000000
+		"imperial treasury" >= 10000000
+	to complete
+		never
+	on accept
+		"imperial treasury" -= 10000000
+		payment 10000000
+		fail
+
+mission "Imperial Bank: Stipend 100M"
+	invisible
+	non-blocking
+	repeat
+	entering
+	to offer
+		has "start: imperial"
+		"imperial stipend" == 100000000
+		"imperial treasury" >= 100000000
+	to complete
+		never
+	on accept
+		"imperial treasury" -= 100000000
+		payment 100000000
+		fail
