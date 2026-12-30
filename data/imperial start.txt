@@ -17,6 +17,7 @@ start "imperial"
 	set "human space start"
 	set "start: imperial"
 	set "tribute: The Capital"
+	"imperial treasury" = 1000000000000
 
 
 conversation "imperial intro"

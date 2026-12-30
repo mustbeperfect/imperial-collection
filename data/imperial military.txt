@@ -100,11 +100,31 @@ conversation "imperial military menu"
 
 	label "readiness menu"
 	`Imperial Fleet Readiness`
+	`	Imperial Treasury: &[credits@imperial treasury]`
 	`	Upkeep is drawn from the Imperial Treasury on each jump. Higher readiness increases patrol ship size and spawn frequency across Imperial space.`
-	`	Stand Down — No additional patrols (0 / jump)`
-	`	Normal Patrol — Light patrols in Capital & Staging (5,000,000 / jump)`
-	`	High Alert — Heavy patrols in Capital, Staging & Reserve (25,000,000 / jump)`
-	`	Full Mobilization — Warfleets across all Imperial systems (100,000,000 / jump)`
+	`	Stand Down — No additional patrols (0 / jump) [ACTIVE]`
+		to display
+			"imperial readiness" == 0
+	`	Normal Patrol — Light patrols in Capital & Staging (5,000,000 / jump) [ACTIVE]`
+		to display
+			"imperial readiness" == 1
+	`	High Alert — Heavy patrols in Capital, Staging & Reserve (25,000,000 / jump) [ACTIVE]`
+		to display
+			"imperial readiness" == 2
+	`	Full Mobilization — Warfleets across all Imperial systems (100,000,000 / jump) [ACTIVE]`
+		to display
+			"imperial readiness" == 3
+	`	Insufficient funds in the Imperial Treasury for Normal Patrol (requires 5,000,000). Deposit funds via the Imperial Treasury Terminal.`
+		to display
+			"imperial treasury" < 5000000
+	`	Insufficient funds in the Imperial Treasury for High Alert (requires 25,000,000).`
+		to display
+			"imperial treasury" >= 5000000
+			"imperial treasury" < 25000000
+	`	Insufficient funds in the Imperial Treasury for Full Mobilization (requires 100,000,000).`
+		to display
+			"imperial treasury" >= 25000000
+			"imperial treasury" < 100000000
 	choice
 		`	Stand Down (0 / jump)`
 			to display
