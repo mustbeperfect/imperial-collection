@@ -1,13 +1,13 @@
 start "imperial"
 	name "Imperial Start"
 	description `You are Empire, trillionaire founder of The Imperial Corporation (The Imperium). Live through the events of the Endless Sky universe as one of the most powerful individuals in all of human space.`
-	thumbnail "land/secludedmansion"
-	date 1 1 3010
+	thumbnail "land/brazilcathedral"
+	date 1 1 3000
 	system "Reserve"
 	planet "Eden"
 	conversation "imperial intro"
 	account
-		credits 1000000000
+		credits 100000000000
 		score 800
 	ship "IC: AD-019A Iabayi (Imperial Start)" "Imperial Yacht"
 	ship "IC: AP-7 Sentinel (Imperial Start)" "Sentinel Escort I"
@@ -20,7 +20,9 @@ start "imperial"
 
 
 conversation "imperial intro"
-	scene "land/secludedmansion"
+	scene "land/alvoradapalace2"
+	`Enter your name to begin:`
+	name
 	`You wake up with the feeling of liquid soaked abnormally deep into your skin. You look up and see the blurry outlines of people in white gowns surrounding you. It takes you a few moments to gain composure as a team of doctors assess your vitals and run checks on you with painstaking precision. By the time they’re done, you’re wide awake.`
 	`	“Welcome to the 31st century, Empire.” a man states. You look to your left and see Liam; your Executive Advisor.`
 	`	Once you've exited the cryopod Liam accompanies you to your office. From your perspective it's only been a few minutes since you've last been in here, but the landscape from your window has changed unrecognizably.`
@@ -35,8 +37,6 @@ conversation "imperial intro"
 	`	One of the guards steps forward with an armored briefcase.`
 	`	“The nuclear launch controls,” he states. As per your instructions, we’ve built and deployed 10 cloaked fusillades across human space. Each carries 62 warheads. The controls will be live when we jump back into human space and are connected via hyperdrive lanes.`
 	`	“I know you don’t like this, Liam” you say, “but what we have built is far too great. If all goes well, no one will ever know we have such an arsenal.”`
-	`	Enter your name to begin:`
-	name
 
 
 mission "Imperial Start: Return to The Capital"
