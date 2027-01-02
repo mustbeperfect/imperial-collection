@@ -28,7 +28,7 @@ system "Imperial Capital"
 		universal 1
 		addend 0
 		multiplier 1
-	habitable 1000
+	habitable 1000˜˜
 	belt 10000
 	link "Imperial Staging"
 	"invisible fence" 10000
